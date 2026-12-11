@@ -11,14 +11,15 @@
 - [x] Configure FastAPI + SQLAlchemy 2.x + Alembic (`e65b53afbee6_initial_schema.py`, PostgreSQL + `USE_SQLITE` fallback)
 - [x] Implement JWT auth, bcrypt hashing, RBAC (`customer`, `pharmacy_owner`, `admin`), rate limiting (`slowapi`), and pharmacy registration
 - [x] Scaffold React + Vite + TypeScript + Tailwind frontend shell (`AuthContext`, `SafetyBanner`, `HomePage`, `LoginPage`, `RegisterPage`)
-- [x] Write `/docs/SRS.md`, run `pytest` (6/6, 96% coverage) + `Vitest` (2/2) + live server HTTP checks
-- [ ] **GATE:** User approval to proceed to Phase 2
+- [x] Write `/docs/SRS.md`, push Phase 1 to GitHub (`55026cf`)
 
 ## Phase 2: Catalogue Ingestion, Synthetic Data & Inventory
-- [ ] Implement catalogue cleaner & deduplicator for `medicine_catalog.csv` (`medicines` table)
-- [ ] Package reproducible generator & `pharmacy_dataset.zip` loader in `/ml/data_gen/`
-- [ ] Implement pharmacy inventory CRUD, CSV bulk upload, and `stock_movements` logging
-- [ ] Verify Phase 2 tests & produce Phase 2 Walkthrough + Test Results
+- [x] Implement catalogue cleaner & deduplicator (`catalog_cleaner.py`, `ingest_catalog.py`) loading 253,821 cleaned rows & generating `ml/reports/catalog_quality_report.json`
+- [x] Package reproducible generator (`generate_dataset.py`) and zip dataset loader (`seed_dataset.py`, `load_dataset.py`) in `/ml/data_gen/`
+- [x] Implement pharmacy inventory CRUD, CSV bulk upload, catalogue lookup (`/api/v1/medicines`), and `stock_movements` logging
+- [x] Build Pharmacy Inventory Management UI (`PharmacyInventoryPage.tsx`)
+- [x] Seed `medifind.db` and run `pytest` (10/10, 91% coverage), `Vitest` (3/3), `vite build`, and live server verification
+- [ ] **GATE:** User approval to proceed to Phase 3
 
 ## Phase 3: Search, Intelligent Matching & Customer UI
 - [ ] Build normalization -> RapidFuzz -> sentence-transformers hybrid search + "Did you mean...?"

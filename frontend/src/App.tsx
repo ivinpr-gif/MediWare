@@ -5,6 +5,7 @@ import { SafetyBanner } from "./components/SafetyBanner";
 import { AuthProvider } from "./context/AuthContext";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { PharmacyInventoryPage } from "./pages/PharmacyInventoryPage";
 import { RegisterPage } from "./pages/RegisterPage";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ export function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/pharmacy/inventory" element={<PharmacyInventoryPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>

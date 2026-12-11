@@ -1,0 +1,13 @@
+{
+  "total_rows_read": 253973,
+  "rows_loaded": 253821,
+  "exact_duplicates_removed": 152,
+  "missing_composition_count": 253512,
+  "missing_category_derived_count": 253512,
+  "missing_strength_count": 25198,
+  "missing_pack_metadata_count": 22330,
+  "discontinued_count": 7905,
+  "mrp_nonpositive_nullified": 4,
+  "mrp_high_outliers_gt_10000": 868,
+  "in_inventory_universe_count": 461
+}
