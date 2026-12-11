@@ -41,6 +41,9 @@ class Settings(BaseSettings):
     STALE_THRESHOLD_HOURS: int = 48
     UNVERIFIED_THRESHOLD_HOURS: int = 168
 
+    EMBEDDING_MODEL_NAME: str = "sentence-transformers/all-MiniLM-L6-v2"
+    ENABLE_SEMANTIC_MODEL: bool = True
+
     @property
     def active_database_url(self) -> str:
         """Return the effective SQLAlchemy database URL."""

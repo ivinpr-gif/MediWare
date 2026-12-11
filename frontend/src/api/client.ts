@@ -144,6 +144,54 @@ export interface BulkCsvResponse {
   errors: Array<{ row_number: number; identifier: string; error: string }>;
 }
 
+export interface SearchCandidate extends MedicineSummary {
+  confidence_score: number;
+  fuzzy_score: number;
+  semantic_score: number;
+  match_stage: "exact" | "fuzzy" | "semantic";
+  available_pharmacies_count: number;
+  min_price_inr?: number | null;
+  nearest_distance_km?: number | null;
+}
+
+export interface SearchResponse {
+  query: string;
+  normalized_query: string;
+  did_you_mean?: string | null;
+  suggestions: string[];
+  results: SearchCandidate[];
+  total_candidates: number;
+  safety_notice: string;
+}
+
+export interface AvailabilityListing {
+  inventory_item_id: number;
+  pharmacy_id: number;
+  pharmacy_name: string;
+  city: string;
+  locality: string;
+  address?: string | null;
+  latitude: number;
+  longitude: number;
+  is_pharmacy_verified: boolean;
+  quantity: number;
+  mrp_inr?: number | null;
+  selling_price_inr: number;
+  expiry_date?: string | null;
+  last_updated: string;
+  verification_status: "verified" | "stale" | "unverified";
+  distance_km?: number | null;
+}
+
+export interface MedicineAvailabilityResponse {
+  medicine: MedicineSummary;
+  staleness_threshold_hours: number;
+  confirmed_available: AvailabilityListing[];
+  stale_unverified: AvailabilityListing[];
+  out_of_stock: AvailabilityListing[];
+  safety_notice: string;
+}
+
 export const authApi = {
   health: () => apiRequest<{ status: string; app: string; database: string }>("/health"),
   login: (email: string, password: string) =>
@@ -212,4 +260,45 @@ export const inventoryApi = {
   },
   listMovements: (token: string) =>
     apiRequest<StockMovement[]>("/pharmacies/me/stock-movements?limit=20", {}, token),
+};
+
+export const searchApi = {
+  searchMedicines: (params: {
+    q: string;
+    city?: string;
+    lat?: number;
+    lng?: number;
+    radius_km?: number;
+    sort_by?: "relevance" | "distance" | "price";
+  }) => {
+    const qs = new URLSearchParams();
+    qs.set("q", params.q);
+    if (params.city) qs.set("city", params.city);
+    if (params.lat !== undefined) qs.set("lat", String(params.lat));
+    if (params.lng !== undefined) qs.set("lng", String(params.lng));
+    if (params.radius_km !== undefined) qs.set("radius_km", String(params.radius_km));
+    if (params.sort_by) qs.set("sort_by", params.sort_by);
+    return apiRequest<SearchResponse>(`/search/medicines?${qs.toString()}`);
+  },
+  getAvailability: (
+    medicineId: number,
+    params: {
+      city?: string;
+      lat?: number;
+      lng?: number;
+      radius_km?: number;
+      sort_by?: "distance" | "price";
+    }
+  ) => {
+    const qs = new URLSearchParams();
+    if (params.city) qs.set("city", params.city);
+    if (params.lat !== undefined) qs.set("lat", String(params.lat));
+    if (params.lng !== undefined) qs.set("lng", String(params.lng));
+    if (params.radius_km !== undefined) qs.set("radius_km", String(params.radius_km));
+    if (params.sort_by) qs.set("sort_by", params.sort_by);
+    const query = qs.toString();
+    return apiRequest<MedicineAvailabilityResponse>(
+      `/medicines/${medicineId}/availability${query ? `?${query}` : ""}`
+    );
+  },
 };

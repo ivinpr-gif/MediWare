@@ -17,6 +17,9 @@ export function Navbar() {
           <Link to="/" className="text-slate-600 hover:text-brand-700">
             Home
           </Link>
+          <Link to="/search" className="text-slate-600 hover:text-brand-700">
+            Search Medicines
+          </Link>
           {user?.role === "pharmacy_owner" && (
             <Link to="/pharmacy/inventory" className="text-slate-600 hover:text-brand-700">
               Inventory

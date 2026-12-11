@@ -57,8 +57,14 @@ export function HomePage() {
         ) : (
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              to="/register"
+              to="/search"
               className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+            >
+              Search Medicines
+            </Link>
+            <Link
+              to="/register"
+              className="rounded-lg border border-brand-600 bg-white px-5 py-2.5 text-sm font-semibold text-brand-700 hover:bg-brand-50"
             >
               Get Started
             </Link>

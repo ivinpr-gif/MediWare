@@ -5,8 +5,10 @@ import { SafetyBanner } from "./components/SafetyBanner";
 import { AuthProvider } from "./context/AuthContext";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
+import { MedicineDetailPage } from "./pages/MedicineDetailPage";
 import { PharmacyInventoryPage } from "./pages/PharmacyInventoryPage";
 import { RegisterPage } from "./pages/RegisterPage";
+import { SearchPage } from "./pages/SearchPage";
 
 const queryClient = new QueryClient();
 
@@ -21,6 +23,8 @@ export function App() {
             <main className="pb-12">
               <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/search" element={<SearchPage />} />
+                <Route path="/medicines/:medicineId" element={<MedicineDetailPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/pharmacy/inventory" element={<PharmacyInventoryPage />} />

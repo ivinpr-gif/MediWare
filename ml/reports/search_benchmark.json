@@ -1,0 +1,45 @@
+{
+  "sample_size": 200,
+  "molecule_top1_acc": 0.955,
+  "molecule_top5_acc": 0.97,
+  "product_eval_count": 134,
+  "product_top1_acc": 0.8657,
+  "product_top5_acc": 0.9403,
+  "by_typo_type": {
+    "deletion": {
+      "n": 18,
+      "molecule_top1_acc": 0.8889,
+      "molecule_top5_acc": 1.0
+    },
+    "duplication": {
+      "n": 11,
+      "molecule_top1_acc": 1.0,
+      "molecule_top5_acc": 1.0
+    },
+    "insertion": {
+      "n": 10,
+      "molecule_top1_acc": 1.0,
+      "molecule_top5_acc": 1.0
+    },
+    "none": {
+      "n": 137,
+      "molecule_top1_acc": 0.9635,
+      "molecule_top5_acc": 0.9708
+    },
+    "phonetic": {
+      "n": 7,
+      "molecule_top1_acc": 1.0,
+      "molecule_top5_acc": 1.0
+    },
+    "transposition": {
+      "n": 10,
+      "molecule_top1_acc": 0.8,
+      "molecule_top5_acc": 0.8
+    },
+    "vowel_swap": {
+      "n": 7,
+      "molecule_top1_acc": 1.0,
+      "molecule_top5_acc": 1.0
+    }
+  }
+}

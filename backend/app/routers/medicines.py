@@ -1,6 +1,6 @@
 """Medicine catalogue lookup routes (no medical advice or substitute recommendations)."""
 
-from typing import List, Optional
+from typing import List, Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
@@ -9,6 +9,8 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.repositories.inventory_repository import InventoryRepository
 from app.schemas.inventory import MedicineSummary
+from app.schemas.search import MedicineAvailabilityResponse
+from app.services.availability_service import AvailabilityService
 
 router = APIRouter(prefix="/medicines", tags=["medicines"])
 
@@ -55,3 +57,24 @@ def get_medicine(medicine_id: int, db: Session = Depends(get_db)) -> MedicineDet
     if med is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Medicine not found.")
     return MedicineDetailResponse.model_validate(med)
+
+
+@router.get("/{medicine_id}/availability", response_model=MedicineAvailabilityResponse)
+def get_medicine_availability(
+    medicine_id: int,
+    lat: Optional[float] = Query(default=None, ge=-90.0, le=90.0),
+    lng: Optional[float] = Query(default=None, ge=-180.0, le=180.0),
+    radius_km: Optional[float] = Query(default=None, gt=0.0, le=500.0),
+    city: Optional[str] = Query(default=None, max_length=100),
+    sort_by: Literal["distance", "price"] = Query(default="distance"),
+    db: Session = Depends(get_db),
+) -> MedicineAvailabilityResponse:
+    """Check pharmacy availability grouped into confirmed_available, stale_unverified, and out_of_stock."""
+    return AvailabilityService(db).get_availability(
+        medicine_id=medicine_id,
+        lat=lat,
+        lng=lng,
+        radius_km=radius_km,
+        city=city,
+        sort_by=sort_by,
+    )
