@@ -1,0 +1,14 @@
+[project]
+name = "medifind-backend"
+version = "0.1.0"
+description = "MediFind Intelligent Medicine Availability and Shortage Prediction Platform API"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/scripts/*"]

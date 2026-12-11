@@ -1,0 +1,53 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medifind-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: medifind
+      POSTGRES_PASSWORD: medifind_dev_password
+      POSTGRES_DB: medifind
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medifind -d medifind"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: medifind-backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      USE_SQLITE: "false"
+      DATABASE_URL: postgresql+psycopg://medifind:medifind_dev_password@db:5432/medifind
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./ml:/app/ml
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: medifind-frontend
+    restart: unless-stopped
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:

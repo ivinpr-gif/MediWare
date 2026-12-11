@@ -22,6 +22,7 @@ htmlcov/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
 
 # Large raw datasets & temporary files (keep model configs/metrics)
 *.zip
