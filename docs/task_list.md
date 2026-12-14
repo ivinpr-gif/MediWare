@@ -1,22 +1,10 @@
 # MediFind — Project Task List
 
-## Phase 0–5: Completed
-- [x] Phase 0: Workspace & dataset inspection, Implementation Plan, pushed to GitHub
-- [x] Phase 1: Scaffold, Docker Compose, DB schema & Alembic migration, JWT auth, RBAC, `/docs/SRS.md`, pushed to GitHub
-- [x] Phase 2: Catalogue cleaner (`253,821` rows), `/ml/data_gen/`, DB seeder, inventory CRUD + CSV upload, pushed to GitHub
-- [x] Phase 3: 4-stage hybrid search, availability staleness separation, Customer Search + Leaflet UI, 200-query benchmark, pushed to GitHub
-- [x] Phase 4: Reservation state machine, transactional stock deduction on completion, Customer & Pharmacy reservation UIs, pushed to GitHub
-- [x] Phase 5: Demand forecasting, IsolationForest anomaly detection, shortage risk scoring, notebooks, plots, `/docs/ml_report.md`, ML APIs, pushed to GitHub
-
-## Phase 6: Dashboards, Accessibility & Responsive Design
-- [x] Implement `DashboardService`, `GET /api/v1/pharmacies/me/dashboard`, `GET /api/v1/admin/overview`, `GET /api/v1/admin/pharmacies`, `GET /api/v1/admin/users`, `PATCH /api/v1/admin/users/{id}/active`
-- [x] Build Pharmacy Dashboard (`PharmacyDashboardPage.tsx`) with Recharts stock-by-category chart, AI demand forecast chart, low-stock watchlist, and anomaly review queue
-- [x] Build Admin Dashboard (`AdminDashboardPage.tsx`) with locality availability chart, most searched / commonly unavailable medicines, shortage risk trends, and pharmacy/user management
-- [x] Build public Shortage Risk Intelligence explorer (`ShortagesPage.tsx`) and responsive/accessible Navbar (skip link, mobile drawer, ARIA landmarks)
-- [x] Author `/docs/design.md` (architecture, ER diagram, search & reservation sequence diagrams)
-- [x] Verify `pytest` (19/19, 91% coverage), `Vitest` (9/9), `vite build`, and live dashboard endpoints
-- [ ] **GATE:** User approval to proceed to Phase 7
-
-## Phase 7: Final Verification, Docs & Packaging
-- [ ] Achieve >=70% core backend test coverage + complete Vitest suite
-- [ ] Write `/docs/test_plan.md`, `README.md`, OpenAPI docs check, demo seed script, screenshots
+- [x] **Phase 0:** Workspace & `pharmacy_dataset.zip` inspection, data quality audit, Implementation Plan, pushed to GitHub
+- [x] **Phase 1:** Project scaffold, `.env.example`, `docker-compose.yml`, SQLAlchemy 2.x models, Alembic initial migration, JWT + bcrypt + RBAC + rate limiting, frontend shell, `/docs/SRS.md`, pushed to GitHub
+- [x] **Phase 2:** Catalogue cleaner (`253,821` rows) + `catalog_quality_report.json`, `/ml/data_gen/` generator & seeder, inventory CRUD + CSV upload + `stock_movements`, Pharmacy Inventory UI, pushed to GitHub
+- [x] **Phase 3:** 4-stage hybrid search (normalisation -> RapidFuzz -> `sentence-transformers`), 200-query `search_logs.csv` benchmark, availability staleness separation, Customer Search + Leaflet Map UI, pushed to GitHub
+- [x] **Phase 4:** Two-step reservation state machine (`requested`, `accepted`, `rejected`, `completed`, `expired`), atomic stock deduction on completion, Customer & Pharmacy reservation UIs, pushed to GitHub
+- [x] **Phase 5:** Demand forecasting comparison (`LinearRegression`, `RandomForest`, `XGBoost`, `statsmodels` ETS), `IsolationForest` + rules anomaly detection, regional shortage risk model, 4 notebooks, 3 plots, `/docs/ml_report.md`, `/api/v1/ml/*` APIs, pushed to GitHub
+- [x] **Phase 6:** Pharmacy & Admin Recharts dashboards, Shortage Risk Intelligence explorer, accessibility & responsive mobile navigation polish, `/docs/design.md`, pushed to GitHub
+- [x] **Phase 7:** One-command demo seed script (`seed_demo.py`), OpenAPI & rate-limiting tests, `/docs/test_plan.md`, `/docs/API.md`, final `README.md`, 5 live headless Chrome screenshots, final `pytest` (`22/22`, `91%` coverage), `Vitest` (`9/9`), and `vite build`

@@ -17,7 +17,7 @@ export function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-              Phase 1 Foundation Active
+              AI-Powered Availability &amp; Shortage Intelligence
             </span>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
               MediFind — Verified Medicine Availability &amp; Shortage Intelligence
