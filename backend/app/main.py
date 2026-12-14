@@ -7,7 +7,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.core.config import get_settings
 from app.core.rate_limit import limiter
-from app.routers import admin, auth, health, inventory, medicines, pharmacies, reservations, search
+from app.routers import admin, auth, health, inventory, medicines, ml, pharmacies, reservations, search
 
 settings = get_settings()
 
@@ -39,4 +39,5 @@ app.include_router(medicines.router, prefix=prefix)
 app.include_router(search.router, prefix=prefix)
 app.include_router(inventory.router, prefix=prefix)
 app.include_router(reservations.router, prefix=prefix)
+app.include_router(ml.router, prefix=prefix)
 app.include_router(admin.router, prefix=prefix)

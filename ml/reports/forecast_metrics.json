@@ -1,0 +1,33 @@
+{
+  "split_week": "2026-09-03",
+  "train_rows": 220236,
+  "test_rows": 85852,
+  "best_tabular_model": "LinearRegression",
+  "overall_best_model": "LinearRegression",
+  "models": {
+    "LinearRegression": {
+      "mae": 5.0712,
+      "rmse": 8.2623,
+      "mape": 87.39,
+      "smape": 54.53
+    },
+    "RandomForest": {
+      "mae": 5.1303,
+      "rmse": 8.4854,
+      "mape": 87.26,
+      "smape": 54.31
+    },
+    "XGBoost": {
+      "mae": 5.2953,
+      "rmse": 8.6919,
+      "mape": 94.0,
+      "smape": 55.28
+    },
+    "Statsmodels_ETS": {
+      "mae": 5.8043,
+      "rmse": 11.6965,
+      "mape": 86.59,
+      "smape": 56.0
+    }
+  }
+}

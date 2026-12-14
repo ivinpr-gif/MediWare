@@ -1,0 +1,52 @@
+{
+  "split_date": "2026-09-01",
+  "train_rows": 1404736,
+  "test_rows": 508115,
+  "test_positive_count": 1154,
+  "models": {
+    "IsolationForest": {
+      "precision": 0.1024,
+      "recall": 0.1135,
+      "f1": 0.1077,
+      "flagged_count": 1279
+    },
+    "RuleBased": {
+      "precision": 0.3162,
+      "recall": 0.9168,
+      "f1": 0.4702,
+      "flagged_count": 3346
+    },
+    "Hybrid_IForest_Plus_Rules": {
+      "precision": 0.2492,
+      "recall": 0.9194,
+      "f1": 0.3921,
+      "flagged_count": 4258
+    }
+  },
+  "recall_by_anomaly_type": {
+    "bulk_purchase": {
+      "count": 418,
+      "iforest_recall": 0.2967,
+      "rule_recall": 0.7703,
+      "hybrid_recall": 0.7775
+    },
+    "entry_error_x10": {
+      "count": 222,
+      "iforest_recall": 0.009,
+      "rule_recall": 1.0,
+      "hybrid_recall": 1.0
+    },
+    "entry_error_zero": {
+      "count": 316,
+      "iforest_recall": 0.0127,
+      "rule_recall": 1.0,
+      "hybrid_recall": 1.0
+    },
+    "stock_shrinkage": {
+      "count": 198,
+      "iforest_recall": 0.0051,
+      "rule_recall": 1.0,
+      "hybrid_recall": 1.0
+    }
+  }
+}

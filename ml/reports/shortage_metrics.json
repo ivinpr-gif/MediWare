@@ -1,0 +1,28 @@
+{
+  "train_end": "2026-07-31",
+  "test_start": "2026-08-15",
+  "train_rows": 7791,
+  "test_rows": 3371,
+  "test_positive_rate": 0.0187,
+  "best_model": "RandomForest",
+  "models": {
+    "LogisticRegression": {
+      "roc_auc": 0.8318,
+      "pr_auc": 0.3094,
+      "f1_at_0_5": 0.1001,
+      "recall_at_top5pct_alerts": 0.4127
+    },
+    "RandomForest": {
+      "roc_auc": 0.8172,
+      "pr_auc": 0.3207,
+      "f1_at_0_5": 0.14,
+      "recall_at_top5pct_alerts": 0.3492
+    },
+    "XGBoost": {
+      "roc_auc": 0.7868,
+      "pr_auc": 0.3169,
+      "f1_at_0_5": 0.1333,
+      "recall_at_top5pct_alerts": 0.3651
+    }
+  }
+}
