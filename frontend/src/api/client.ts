@@ -370,3 +370,176 @@ export const reservationsApi = {
   cancel: (token: string, id: number) =>
     apiRequest<ReservationItem>(`/reservations/${id}/cancel`, { method: "PATCH" }, token),
 };
+
+export interface PharmacyDashboardData {
+  pharmacy: PharmacyProfile;
+  total_skus: number;
+  total_units: number;
+  low_stock_count: number;
+  stale_or_unverified_count: number;
+  pending_reservations_count: number;
+  pending_anomalies_count: number;
+  stock_by_category: Array<{ category: string; sku_count: number; total_units: number }>;
+  low_stock_items: Array<{
+    id: number;
+    medicine_id: number;
+    brand_name: string;
+    generic_name?: string | null;
+    quantity: number;
+    selling_price_inr: number;
+    verification_status: string;
+    last_updated: string;
+  }>;
+}
+
+export interface ForecastSeries {
+  pharmacy_id: number;
+  medicine_id: number;
+  brand_name: string;
+  generic_name?: string | null;
+  model_name: string;
+  history: Array<{ week_start: string; units: number; is_prediction: boolean }>;
+  predictions: Array<{ week_start: string; units: number; is_prediction: boolean }>;
+  is_prediction: boolean;
+  disclaimer: string;
+}
+
+export interface AnomalyAlertItem {
+  id: number;
+  pharmacy_id: number;
+  pharmacy_name: string;
+  medicine_id: number;
+  brand_name: string;
+  event_date: string;
+  anomaly_score: number;
+  rule_flags?: string | null;
+  severity: "low" | "medium" | "high";
+  review_status: "pending" | "confirmed" | "dismissed";
+  notes?: string | null;
+  created_at: string;
+}
+
+export interface ShortageRiskItem {
+  id: number;
+  week_start: string;
+  region: string;
+  molecule: string;
+  category?: string | null;
+  risk_score: number;
+  risk_level: "low" | "medium" | "high";
+  avg_days_of_cover?: number | null;
+  sku_stockout_share?: number | null;
+  unavailable_search_share?: number | null;
+  is_prediction: boolean;
+}
+
+export interface AdminOverviewData {
+  total_users: number;
+  total_pharmacies: number;
+  verified_pharmacies: number;
+  total_inventory_items: number;
+  total_searches: number;
+  pending_anomalies: number;
+  availability_by_locality: Array<{
+    city: string;
+    locality: string;
+    pharmacy_count: number;
+    stocked_items: number;
+    out_of_stock_items: number;
+    confirmed_ratio: number;
+  }>;
+  most_searched_medicines: Array<{
+    query: string;
+    total_searches: number;
+    unavailable_searches: number;
+    unavailable_share: number;
+  }>;
+  commonly_unavailable_medicines: Array<{
+    query: string;
+    total_searches: number;
+    unavailable_searches: number;
+    unavailable_share: number;
+  }>;
+  shortage_trends: Array<{
+    region: string;
+    molecule: string;
+    category?: string | null;
+    risk_score: number;
+    risk_level: "low" | "medium" | "high";
+    week_start: string;
+    is_prediction: boolean;
+  }>;
+  shortage_disclaimer: string;
+}
+
+export interface AdminPharmacyRow {
+  id: number;
+  name: string;
+  owner_email: string;
+  city: string;
+  locality: string;
+  size_tier: string;
+  is_verified: boolean;
+  inventory_count: number;
+  created_at: string;
+}
+
+export interface AdminUserRow {
+  id: number;
+  email: string;
+  full_name: string;
+  role: UserRole;
+  city?: string | null;
+  is_active: boolean;
+  created_at: string;
+}
+
+export const dashboardApi = {
+  getPharmacyDashboard: (token: string) =>
+    apiRequest<PharmacyDashboardData>("/pharmacies/me/dashboard", {}, token),
+  getForecast: (token: string, pharmacyId?: number) =>
+    apiRequest<ForecastSeries[]>(
+      `/ml/forecast?horizon_weeks=2${pharmacyId ? `&pharmacy_id=${pharmacyId}` : ""}`,
+      {},
+      token
+    ),
+  listAnomalies: (token: string, statusFilter?: "pending" | "confirmed" | "dismissed") =>
+    apiRequest<AnomalyAlertItem[]>(
+      `/ml/anomalies?limit=30${statusFilter ? `&review_status=${statusFilter}` : ""}`,
+      {},
+      token
+    ),
+  scanAnomalies: (token: string) =>
+    apiRequest<{ alerts_created: number }>("/ml/anomalies/scan", { method: "POST" }, token),
+  reviewAnomaly: (token: string, id: number, reviewStatus: "confirmed" | "dismissed", notes?: string) =>
+    apiRequest<AnomalyAlertItem>(
+      `/ml/anomalies/${id}/review`,
+      { method: "PATCH", body: JSON.stringify({ review_status: reviewStatus, notes }) },
+      token
+    ),
+  getShortages: (region?: string, riskLevel?: string) => {
+    const qs = new URLSearchParams();
+    if (region) qs.set("region", region);
+    if (riskLevel) qs.set("risk_level", riskLevel);
+    const q = qs.toString();
+    return apiRequest<{ items: ShortageRiskItem[]; total: number; is_prediction: boolean; disclaimer: string }>(
+      `/ml/shortages${q ? `?${q}` : ""}`
+    );
+  },
+  getAdminOverview: (token: string) => apiRequest<AdminOverviewData>("/admin/overview", {}, token),
+  listAdminPharmacies: (token: string) => apiRequest<AdminPharmacyRow[]>("/admin/pharmacies", {}, token),
+  verifyPharmacy: (token: string, id: number, isVerified: boolean) =>
+    apiRequest<PharmacyProfile>(
+      `/admin/pharmacies/${id}/verify?is_verified=${isVerified}`,
+      { method: "PATCH" },
+      token
+    ),
+  listAdminUsers: (token: string) => apiRequest<AdminUserRow[]>("/admin/users", {}, token),
+  toggleUserActive: (token: string, id: number, isActive: boolean) =>
+    apiRequest<AdminUserRow>(
+      `/admin/users/${id}/active?is_active=${isActive}`,
+      { method: "PATCH" },
+      token
+    ),
+  getMlMetrics: (token: string) => apiRequest<Record<string, unknown>>("/ml/metrics", {}, token),
+};
