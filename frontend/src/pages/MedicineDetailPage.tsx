@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, Clock, MapPin, XCircle } from "lucide-react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { AvailabilityListing, searchApi } from "../api/client";
+import { AvailabilityListing, reservationsApi, searchApi } from "../api/client";
 import { AvailabilityMap } from "../components/AvailabilityMap";
+import { useAuth } from "../context/AuthContext";
 
 function AvailabilityListSection({
   title,
@@ -11,13 +12,21 @@ function AvailabilityListSection({
   items,
   badgeClass,
   icon,
+  canRequest,
+  onRequest,
+  requestPending,
 }: {
   title: string;
   subtitle: string;
   items: AvailabilityListing[];
   badgeClass: string;
   icon: React.ReactNode;
+  canRequest: boolean;
+  onRequest?: (pharmacyId: number, qty: number) => void;
+  requestPending: boolean;
 }) {
+  const [quantities, setQuantities] = useState<Record<number, number>>({});
+
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
@@ -34,38 +43,68 @@ function AvailabilityListSection({
         <p className="mt-3 text-xs text-slate-500">No pharmacies in this category.</p>
       ) : (
         <div className="mt-4 divide-y divide-slate-100">
-          {items.map((row) => (
-            <div
-              key={row.inventory_item_id}
-              className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
-            >
-              <div>
-                <div className="font-semibold text-slate-900">{row.pharmacy_name}</div>
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                  <span>
-                    {row.locality}, {row.city}
-                  </span>
-                  {row.distance_km !== null && row.distance_km !== undefined && (
-                    <span className="inline-flex items-center gap-0.5 text-blue-700">
-                      <MapPin className="h-3 w-3" aria-hidden="true" />
-                      {row.distance_km} km
+          {items.map((row) => {
+            const qty = quantities[row.pharmacy_id] ?? 1;
+            return (
+              <div
+                key={row.inventory_item_id}
+                className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
+              >
+                <div>
+                  <div className="font-semibold text-slate-900">{row.pharmacy_name}</div>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span>
+                      {row.locality}, {row.city}
                     </span>
-                  )}
-                  <span>Updated: {new Date(row.last_updated).toLocaleString()}</span>
+                    {row.distance_km !== null && row.distance_km !== undefined && (
+                      <span className="inline-flex items-center gap-0.5 text-blue-700">
+                        <MapPin className="h-3 w-3" aria-hidden="true" />
+                        {row.distance_km} km
+                      </span>
+                    )}
+                    <span>Updated: {new Date(row.last_updated).toLocaleString()}</span>
+                  </div>
                 </div>
-              </div>
 
-              <div className="flex items-center gap-4">
-                <div className="text-right">
-                  <div className="font-semibold text-slate-900">₹{row.selling_price_inr.toFixed(2)}</div>
-                  <div className="text-xs text-slate-500">Stock: {row.quantity}</div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <div className="text-right">
+                    <div className="font-semibold text-slate-900">₹{row.selling_price_inr.toFixed(2)}</div>
+                    <div className="text-xs text-slate-500">Stock: {row.quantity}</div>
+                  </div>
+                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeClass}`}>
+                    {row.verification_status}
+                  </span>
+
+                  {canRequest && onRequest && row.quantity > 0 && (
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        aria-label={`Quantity for ${row.pharmacy_name}`}
+                        min={1}
+                        max={Math.min(50, row.quantity)}
+                        value={qty}
+                        onChange={(e) =>
+                          setQuantities((prev) => ({
+                            ...prev,
+                            [row.pharmacy_id]: Math.max(1, Number(e.target.value) || 1),
+                          }))
+                        }
+                        className="w-14 rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                      />
+                      <button
+                        type="button"
+                        disabled={requestPending}
+                        onClick={() => onRequest(row.pharmacy_id, qty)}
+                        className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                      >
+                        Request Hold
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeClass}`}>
-                  {row.verification_status}
-                </span>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </section>
@@ -76,6 +115,10 @@ export function MedicineDetailPage() {
   const { medicineId } = useParams();
   const [searchParams] = useSearchParams();
   const [sortBy, setSortBy] = useState<"distance" | "price">("distance");
+  const { user, token } = useAuth();
+  const queryClient = useQueryClient();
+  const [resFeedback, setResFeedback] = useState<string | null>(null);
+  const [resError, setResError] = useState<string | null>(null);
 
   const city = searchParams.get("city") || undefined;
   const lat = searchParams.get("lat") ? Number(searchParams.get("lat")) : undefined;
@@ -93,6 +136,28 @@ export function MedicineDetailPage() {
         sort_by: sortBy,
       }),
     enabled: Boolean(medicineId),
+  });
+
+  const reserveMutation = useMutation({
+    mutationFn: ({ pharmacyId, qty }: { pharmacyId: number; qty: number }) =>
+      reservationsApi.create(token!, {
+        pharmacy_id: pharmacyId,
+        medicine_id: Number(medicineId),
+        quantity: qty,
+        customer_lat: lat,
+        customer_lng: lng,
+      }),
+    onSuccess: (created) => {
+      setResError(null);
+      setResFeedback(
+        `Request #${created.id} sent to ${created.pharmacy_name} (${created.confirmation_note})`
+      );
+      queryClient.invalidateQueries({ queryKey: ["my-reservations"] });
+    },
+    onError: (err: Error) => {
+      setResFeedback(null);
+      setResError(err.message);
+    },
   });
 
   if (availQuery.isLoading) {
@@ -114,6 +179,7 @@ export function MedicineDetailPage() {
   const { medicine, confirmed_available, stale_unverified, out_of_stock, staleness_threshold_hours, safety_notice } =
     availQuery.data;
   const allListings = [...confirmed_available, ...stale_unverified, ...out_of_stock];
+  const isCustomer = user?.role === "customer" && Boolean(token);
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
@@ -128,6 +194,17 @@ export function MedicineDetailPage() {
             {medicine.dosage_form || "item"} • {medicine.manufacturer}
           </p>
           <p className="mt-2 text-xs text-slate-500">{safety_notice}</p>
+          <p className="mt-1 text-xs font-medium text-amber-800">
+            Note: Submitting a reservation request does NOT confirm stock until the pharmacy accepts it.
+          </p>
+          {!isCustomer && (
+            <p className="mt-2 text-xs text-slate-600">
+              <Link to="/login" className="font-semibold text-brand-700 underline">
+                Sign in as a Customer
+              </Link>{" "}
+              to request a hold at a pharmacy.
+            </p>
+          )}
         </div>
 
         <div>
@@ -146,6 +223,21 @@ export function MedicineDetailPage() {
         </div>
       </div>
 
+      {resFeedback && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+          <span>{resFeedback}</span>
+          <Link to="/reservations" className="font-semibold underline">
+            View My Reservations &rarr;
+          </Link>
+        </div>
+      )}
+
+      {resError && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {resError}
+        </div>
+      )}
+
       <AvailabilityMap
         listings={allListings}
         customerLat={lat}
@@ -159,6 +251,9 @@ export function MedicineDetailPage() {
         items={confirmed_available}
         badgeClass="border-emerald-200 bg-emerald-50 text-emerald-700"
         icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />}
+        canRequest={isCustomer}
+        onRequest={(pharmacyId, qty) => reserveMutation.mutate({ pharmacyId, qty })}
+        requestPending={reserveMutation.isPending}
       />
 
       <AvailabilityListSection
@@ -167,6 +262,9 @@ export function MedicineDetailPage() {
         items={stale_unverified}
         badgeClass="border-amber-200 bg-amber-50 text-amber-700"
         icon={<Clock className="h-5 w-5 text-amber-600" aria-hidden="true" />}
+        canRequest={isCustomer}
+        onRequest={(pharmacyId, qty) => reserveMutation.mutate({ pharmacyId, qty })}
+        requestPending={reserveMutation.isPending}
       />
 
       <AvailabilityListSection
@@ -175,6 +273,8 @@ export function MedicineDetailPage() {
         items={out_of_stock}
         badgeClass="border-red-200 bg-red-50 text-red-700"
         icon={<XCircle className="h-5 w-5 text-red-600" aria-hidden="true" />}
+        canRequest={false}
+        requestPending={false}
       />
 
       {confirmed_available.length === 0 && stale_unverified.length === 0 && (

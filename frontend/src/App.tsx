@@ -3,10 +3,12 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { SafetyBanner } from "./components/SafetyBanner";
 import { AuthProvider } from "./context/AuthContext";
+import { CustomerReservationsPage } from "./pages/CustomerReservationsPage";
 import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { MedicineDetailPage } from "./pages/MedicineDetailPage";
 import { PharmacyInventoryPage } from "./pages/PharmacyInventoryPage";
+import { PharmacyReservationsPage } from "./pages/PharmacyReservationsPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { SearchPage } from "./pages/SearchPage";
 
@@ -25,9 +27,11 @@ export function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/medicines/:medicineId" element={<MedicineDetailPage />} />
+                <Route path="/reservations" element={<CustomerReservationsPage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/pharmacy/inventory" element={<PharmacyInventoryPage />} />
+                <Route path="/pharmacy/reservations" element={<PharmacyReservationsPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Routes>
             </main>

@@ -20,10 +20,20 @@ export function Navbar() {
           <Link to="/search" className="text-slate-600 hover:text-brand-700">
             Search Medicines
           </Link>
-          {user?.role === "pharmacy_owner" && (
-            <Link to="/pharmacy/inventory" className="text-slate-600 hover:text-brand-700">
-              Inventory
+          {user?.role === "customer" && (
+            <Link to="/reservations" className="text-slate-600 hover:text-brand-700">
+              My Reservations
             </Link>
+          )}
+          {user?.role === "pharmacy_owner" && (
+            <>
+              <Link to="/pharmacy/inventory" className="text-slate-600 hover:text-brand-700">
+                Inventory
+              </Link>
+              <Link to="/pharmacy/reservations" className="text-slate-600 hover:text-brand-700">
+                Reservations
+              </Link>
+            </>
           )}
           {user ? (
             <>

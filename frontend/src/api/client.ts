@@ -192,6 +192,32 @@ export interface MedicineAvailabilityResponse {
   safety_notice: string;
 }
 
+export type ReservationStatus = "requested" | "accepted" | "rejected" | "completed" | "expired";
+
+export interface ReservationItem {
+  id: number;
+  customer_id: number;
+  customer_name: string;
+  pharmacy_id: number;
+  pharmacy_name: string;
+  pharmacy_locality: string;
+  pharmacy_city: string;
+  medicine_id: number;
+  brand_name: string;
+  generic_name?: string | null;
+  strength?: string | null;
+  selling_price_inr?: number | null;
+  quantity: number;
+  status: ReservationStatus;
+  status_detail?: string | null;
+  confirmation_note: string;
+  distance_km?: number | null;
+  requested_at: string;
+  responded_at?: string | null;
+  completed_at?: string | null;
+  expires_at?: string | null;
+}
+
 export const authApi = {
   health: () => apiRequest<{ status: string; app: string; database: string }>("/health"),
   login: (email: string, password: string) =>
@@ -301,4 +327,46 @@ export const searchApi = {
       `/medicines/${medicineId}/availability${query ? `?${query}` : ""}`
     );
   },
+};
+
+export const reservationsApi = {
+  create: (
+    token: string,
+    payload: {
+      pharmacy_id: number;
+      medicine_id: number;
+      quantity: number;
+      customer_lat?: number;
+      customer_lng?: number;
+    }
+  ) =>
+    apiRequest<ReservationItem>(
+      "/reservations",
+      { method: "POST", body: JSON.stringify(payload) },
+      token
+    ),
+  listMine: (token: string, status?: ReservationStatus) =>
+    apiRequest<{ items: ReservationItem[]; total: number }>(
+      `/reservations/me${status ? `?status=${status}` : ""}`,
+      {},
+      token
+    ),
+  listPharmacy: (token: string, status?: ReservationStatus) =>
+    apiRequest<{ items: ReservationItem[]; total: number }>(
+      `/reservations/pharmacy${status ? `?status=${status}` : ""}`,
+      {},
+      token
+    ),
+  accept: (token: string, id: number) =>
+    apiRequest<ReservationItem>(`/reservations/${id}/accept`, { method: "PATCH" }, token),
+  reject: (token: string, id: number, reason: string) =>
+    apiRequest<ReservationItem>(
+      `/reservations/${id}/reject`,
+      { method: "PATCH", body: JSON.stringify({ reason }) },
+      token
+    ),
+  complete: (token: string, id: number) =>
+    apiRequest<ReservationItem>(`/reservations/${id}/complete`, { method: "PATCH" }, token),
+  cancel: (token: string, id: number) =>
+    apiRequest<ReservationItem>(`/reservations/${id}/cancel`, { method: "PATCH" }, token),
 };
