@@ -1,4 +1,4 @@
-# MediFind — Phase 7 Final Walkthrough
+# MediWare — Phase 7 Final Walkthrough
 
 ## What Was Built in Phase 7
 
@@ -16,7 +16,7 @@
 ### 3. Live Headless Chrome Screenshots (`docs/screenshots/`)
 
 ````carousel
-![MediFind Home](C:/Users/ivinpr.bca2428/.gemini/antigravity/brain/b86db57a-5036-425b-b580-6a80e7bd3045/screenshots/home.png)
+![MediWare Home](C:/Users/ivinpr.bca2428/.gemini/antigravity/brain/b86db57a-5036-425b-b580-6a80e7bd3045/screenshots/home.png)
 <!-- slide -->
 ![Typo-Tolerant Search](C:/Users/ivinpr.bca2428/.gemini/antigravity/brain/b86db57a-5036-425b-b580-6a80e7bd3045/screenshots/search_paracetmol.png)
 <!-- slide -->

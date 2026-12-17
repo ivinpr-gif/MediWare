@@ -1,6 +1,6 @@
-# Test Plan (`/docs/test_plan.md`) — MediFind
+# Test Plan (`/docs/test_plan.md`) — MediWare
 
-**Project:** MediFind — Intelligent Medicine Availability and Shortage Prediction Platform  
+**Project:** MediWare — Intelligent Medicine Availability and Shortage Prediction Platform  
 **Test Frameworks:** `pytest` + `httpx` (`pytest-cov`), `Vitest` + `@testing-library/react` (`jsdom`)
 
 ---

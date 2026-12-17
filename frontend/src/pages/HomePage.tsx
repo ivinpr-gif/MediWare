@@ -20,7 +20,7 @@ export function HomePage() {
               AI-Powered Availability &amp; Shortage Intelligence
             </span>
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
-              MediFind — Verified Medicine Availability &amp; Shortage Intelligence
+              MediWare — Verified Medicine Availability &amp; Shortage Intelligence
             </h1>
             <p className="mt-2 max-w-2xl text-slate-600">
               Connecting patients with nearby pharmacies using verified stock timestamps, typo-tolerant

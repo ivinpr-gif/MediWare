@@ -1,4 +1,4 @@
-# MediFind — Phase 3 Walkthrough
+# MediWare — Phase 3 Walkthrough
 
 ## What Was Built
 

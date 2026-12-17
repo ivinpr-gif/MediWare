@@ -2,13 +2,13 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import App from "../App";
 
-describe("MediFind Phase 1 Frontend Shell", () => {
+describe("MediWare Phase 1 Frontend Shell", () => {
   it("renders safety disclaimer and home heading", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => ({ status: "ok", app: "MediFind", database: "sqlite" }),
+        json: async () => ({ status: "ok", app: "MediWare", database: "sqlite" }),
       })
     );
 

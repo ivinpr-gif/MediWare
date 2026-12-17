@@ -1,4 +1,4 @@
-# MediFind — Phase 1 Test Results
+# MediWare — Phase 1 Test Results
 
 ## 1. Backend Test Suite (`pytest` + `httpx`)
 - **Command:** `pytest --cov=app --cov-report=term-missing`
@@ -7,7 +7,7 @@
 
 | Test Case | Status | Verified Behavior |
 |---|---|---|
-| `test_health_endpoint` | PASSED | `GET /api/v1/health` returns `200`, `status: "ok"`, `app: "MediFind"` |
+| `test_health_endpoint` | PASSED | `GET /api/v1/health` returns `200`, `status: "ok"`, `app: "MediWare"` |
 | `test_customer_register_login_and_me` | PASSED | Customer registration (`201`), duplicate email rejection (`409`), login (`200`), `/auth/me` (`200`), bad password (`401`) |
 | `test_cannot_self_register_as_admin` | PASSED | Public registration with `role="admin"` rejected (`422`) |
 | `test_pharmacy_owner_registration_and_rbac` | PASSED | Role guards (`customer`/`pharmacy_owner` blocked `403` from admin routes; `customer` blocked `403` from `POST /pharmacies`), invalid lat/long (`422`), duplicate pharmacy (`409`), admin verification (`200`), pharmacy listing & 404 |
@@ -36,9 +36,9 @@
 ## 4. Live App Verification (`uvicorn` + `vite`)
 - Started `uvicorn app.main:app` on `http://127.0.0.1:8000` and `vite` on `http://127.0.0.1:5173`.
 - Verified live HTTP responses:
-  - `GET http://127.0.0.1:8000/api/v1/health` -> `200` (`{'status': 'ok', 'app': 'MediFind', 'environment': 'development', 'database': 'sqlite'}`)
+  - `GET http://127.0.0.1:8000/api/v1/health` -> `200` (`{'status': 'ok', 'app': 'MediWare', 'environment': 'development', 'database': 'sqlite'}`)
   - `GET http://127.0.0.1:8000/docs` -> `200`
-  - `GET http://127.0.0.1:5173/` -> `200` (contains `MediFind`)
+  - `GET http://127.0.0.1:5173/` -> `200` (contains `MediWare`)
   - `POST http://127.0.0.1:8000/api/v1/auth/register` (`pharmacy_owner` + pharmacy) -> `201`
   - `GET http://127.0.0.1:8000/api/v1/auth/me` with Bearer token -> `200` (`pharmacy_owner`)
 - **Note:** Automated Chrome UI interaction via `browser` subagent could not execute because `chrome_devtools` MCP is not available in this environment.

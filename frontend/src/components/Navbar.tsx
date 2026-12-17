@@ -76,7 +76,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-2 text-lg font-bold text-brand-700">
           <Pill className="h-6 w-6 text-brand-600" aria-hidden="true" />
-          <span>MediFind</span>
+          <span>MediWare</span>
         </Link>
 
         <button

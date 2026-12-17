@@ -12,7 +12,7 @@ LOCAL_ENV = Path(__file__).resolve().parents[2] / ".env"
 
 
 class Settings(BaseSettings):
-    """Runtime settings for MediFind backend."""
+    """Runtime settings for MediWare backend."""
 
     model_config = SettingsConfigDict(
         env_file=[str(ROOT_ENV), str(LOCAL_ENV)],
@@ -20,7 +20,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    APP_NAME: str = "MediFind"
+    APP_NAME: str = "MediWare"
     ENVIRONMENT: str = "development"
     API_V1_PREFIX: str = "/api/v1"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"

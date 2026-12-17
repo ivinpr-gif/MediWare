@@ -1,4 +1,4 @@
-# API Reference (`/docs/API.md`) — MediFind
+# API Reference (`/docs/API.md`) — MediWare
 
 **Base URL:** `http://localhost:8000/api/v1`  
 **Interactive Docs:** `http://localhost:8000/docs` (Swagger UI) & `http://localhost:8000/redoc`  

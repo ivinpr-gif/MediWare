@@ -1,4 +1,4 @@
-"""Alembic environment configuration using MediFind settings and Base metadata."""
+"""Alembic environment configuration using MediWare settings and Base metadata."""
 
 from logging.config import fileConfig
 

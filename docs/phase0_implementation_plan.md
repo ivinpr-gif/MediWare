@@ -1,6 +1,6 @@
-# MediFind — Phase 0 Implementation Plan
+# MediWare — Phase 0 Implementation Plan
 
-> **Project:** MediFind — Intelligent Medicine Availability and Shortage Prediction Platform  
+> **Project:** MediWare — Intelligent Medicine Availability and Shortage Prediction Platform  
 > **Scope:** Final-Year BCA (AI Specialization) Capstone Project  
 > **Phase Status:** Phase 0 (Inspection & Planning) — Awaiting Approval before Phase 1
 

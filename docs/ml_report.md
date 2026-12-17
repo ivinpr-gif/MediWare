@@ -1,6 +1,6 @@
-# MediFind — Machine Learning Experiment Report (`/docs/ml_report.md`)
+# MediWare — Machine Learning Experiment Report (`/docs/ml_report.md`)
 
-**Project:** MediFind — Intelligent Medicine Availability and Shortage Prediction Platform  
+**Project:** MediWare — Intelligent Medicine Availability and Shortage Prediction Platform  
 **Reproducibility Seed:** `SEED = 42`  
 **Saved Model Artifacts:** `/ml/models/forecast_best_v1.joblib`, `/ml/models/anomaly_iforest_v1.joblib`, `/ml/models/shortage_risk_v1.joblib`
 
@@ -96,4 +96,4 @@ All ML models are trained and evaluated on the seeded 365-day dataset (`2025-12-
 1. **Synthetic Demand & Events:** Pharmacy transactions, searches, reservations, and shortage events are simulated (`SEED=42`); real-world pharmacy feeds exhibit unmodeled noise, distributor contracts, and batch recalls.
 2. **Single Annual Cycle:** `365` days across `3` cities (`36` pharmacies, `461` stocked SKUs) provides one seasonal cycle; multi-year training data would improve seasonal ETS stability.
 3. **Censored Demand:** Observed `units_sold` is capped when inventory hits zero (`gt_unmet_demand` is excluded from features), meaning true unconstrained demand during stockouts is underestimated.
-4. **Safety Scope:** Molecule grouping is strictly for shortage risk aggregation—MediFind never recommends therapeutic substitutes or clinical dosage advice.
+4. **Safety Scope:** Molecule grouping is strictly for shortage risk aggregation—MediWare never recommends therapeutic substitutes or clinical dosage advice.

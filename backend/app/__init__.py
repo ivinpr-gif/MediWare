@@ -1,1 +1,1 @@
-"""MediFind backend package."""
+"""MediWare backend package."""

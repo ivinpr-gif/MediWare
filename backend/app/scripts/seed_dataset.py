@@ -1,4 +1,4 @@
-"""Load pharmacy_dataset.zip (or extracted directory) into the MediFind database."""
+"""Load pharmacy_dataset.zip (or extracted directory) into the MediWare database."""
 
 import argparse
 import csv
@@ -162,7 +162,7 @@ def seed_all(
         User(
             email="admin@medifind.org",
             password_hash=hash_password("Admin123!"),
-            full_name="MediFind Admin",
+            full_name="MediWare Admin",
             role=UserRole.ADMIN,
             city="Bengaluru",
         ),
@@ -354,7 +354,7 @@ def seed_all(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Seed MediFind DB from pharmacy_dataset.zip or directory.")
+    parser = argparse.ArgumentParser(description="Seed MediWare DB from pharmacy_dataset.zip or directory.")
     parser.add_argument("--source", required=True, help="Path to pharmacy_dataset.zip or extracted folder")
     parser.add_argument("--history-days", type=int, default=30, help="Days of daily_inventory_sales to load")
     parser.add_argument("--max-customers", type=int, default=300, help="Max synthetic customer accounts to load")

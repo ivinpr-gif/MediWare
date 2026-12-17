@@ -26,7 +26,7 @@ export function LoginPage() {
 
   return (
     <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Sign in to MediFind</h1>
+      <h1 className="text-2xl font-bold text-slate-900">Sign in to MediWare</h1>
       <p className="mt-1 text-sm text-slate-600">
         Access verified availability, reservations, or your pharmacy dashboard.
       </p>
@@ -78,7 +78,7 @@ export function LoginPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-600">
-        New to MediFind?{" "}
+        New to MediWare?{" "}
         <Link to="/register" className="font-semibold text-brand-700 hover:underline">
           Create an account
         </Link>

@@ -1,4 +1,4 @@
-# MediFind — Phase 5 Test Results
+# MediWare — Phase 5 Test Results
 
 ## 1. Backend Test Suite (`pytest` + `httpx`)
 - **Command:** `pytest --cov=app --cov-report=term-missing`

@@ -13,7 +13,7 @@ def test_health_endpoint(client: TestClient) -> None:
     assert resp.status_code == 200
     body = resp.json()
     assert body["status"] == "ok"
-    assert body["app"] == "MediFind"
+    assert body["app"] == "MediWare"
 
 
 def test_customer_register_login_and_me(client: TestClient) -> None:

@@ -15,8 +15,8 @@ app = FastAPI(
     title=settings.APP_NAME,
     version="0.1.0",
     description=(
-        "MediFind — Intelligent Medicine Availability and Shortage Prediction Platform. "
-        "Note: MediFind provides availability and ML risk indicators only; never medical advice."
+        "MediWare — Intelligent Medicine Availability and Shortage Prediction Platform. "
+        "Note: MediWare provides availability and ML risk indicators only; never medical advice."
     ),
 )
 

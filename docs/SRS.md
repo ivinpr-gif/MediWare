@@ -1,6 +1,6 @@
-# Software Requirements Specification (SRS) — MediFind
+# Software Requirements Specification (SRS) — MediWare
 
-**Project:** MediFind — Intelligent Medicine Availability and Shortage Prediction Platform  
+**Project:** MediWare — Intelligent Medicine Availability and Shortage Prediction Platform  
 **Degree Program:** Final-Year BCA (AI Specialization)  
 **Version:** 1.0 (Phase 1 Baseline)
 
@@ -9,13 +9,13 @@
 ## 1. Introduction
 
 ### 1.1 Purpose
-MediFind connects patients/customers with nearby pharmacies, surfaces verified vs. stale medicine stock availability, manages reservation requests confirmed only by pharmacists, and applies machine learning to forecast demand, flag stock anomalies, and compute local shortage risk indicators.
+MediWare connects patients/customers with nearby pharmacies, surfaces verified vs. stale medicine stock availability, manages reservation requests confirmed only by pharmacists, and applies machine learning to forecast demand, flag stock anomalies, and compute local shortage risk indicators.
 
 ### 1.2 Scope & Safety Guardrails
 - **Medicine Catalogue:** Derived from `indian_pharmaceutical_products_clean.csv` (~253,973 products).
 - **Hard Safety Constraints:**
-  1. MediFind **never** recommends medicine substitutes or claims two medicines are medically equivalent. Any mention of alternatives displays only: *"Please consult a doctor or pharmacist before using any alternative."*
-  2. MediFind **never** provides medical advice or dosage instructions.
+  1. MediWare **never** recommends medicine substitutes or claims two medicines are medically equivalent. Any mention of alternatives displays only: *"Please consult a doctor or pharmacist before using any alternative."*
+  2. MediWare **never** provides medical advice or dosage instructions.
   3. Demand forecasts and local shortage risk scores are strictly labelled as AI predictions / risk indicators, never guarantees.
 
 ---

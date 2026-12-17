@@ -1,7 +1,7 @@
 [project]
-name = "medifind-backend"
+name = "mediware-backend"
 version = "0.1.0"
-description = "MediFind Intelligent Medicine Availability and Shortage Prediction Platform API"
+description = "MediWare Intelligent Medicine Availability and Shortage Prediction Platform API"
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]

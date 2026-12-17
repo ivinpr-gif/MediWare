@@ -55,7 +55,7 @@ export function RegisterPage() {
 
   return (
     <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Create your MediFind account</h1>
+      <h1 className="text-2xl font-bold text-slate-900">Create your MediWare account</h1>
       <p className="mt-1 text-sm text-slate-600">
         Choose Customer to search &amp; reserve medicines, or Pharmacy Owner to manage stock.
       </p>

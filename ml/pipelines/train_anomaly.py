@@ -182,7 +182,7 @@ def train_anomaly_detector(source: Path, model_dir: Path, report_dir: Path) -> d
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Train MediFind stock anomaly detection models.")
+    parser = argparse.ArgumentParser(description="Train MediWare stock anomaly detection models.")
     parser.add_argument("--source", required=True, help="Path to pharmacy_dataset.zip or folder")
     parser.add_argument("--model-dir", default=str(Path(__file__).resolve().parents[1] / "models"))
     parser.add_argument("--report-dir", default=str(Path(__file__).resolve().parents[1] / "reports"))

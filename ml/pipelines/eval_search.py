@@ -1,4 +1,4 @@
-"""Evaluate the MediFind hybrid search pipeline on search_logs.csv."""
+"""Evaluate the MediWare hybrid search pipeline on search_logs.csv."""
 
 import argparse
 import csv
@@ -98,7 +98,7 @@ def evaluate_search(zip_or_dir: Path, sample_size: int = 500, out_path: Path | N
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Benchmark MediFind search pipeline on search_logs.csv")
+    parser = argparse.ArgumentParser(description="Benchmark MediWare search pipeline on search_logs.csv")
     parser.add_argument("--source", required=True, help="Path to pharmacy_dataset.zip or folder")
     parser.add_argument("--sample", type=int, default=400)
     parser.add_argument(

@@ -239,7 +239,7 @@ def train_forecasting(source: Path, model_dir: Path, report_dir: Path) -> dict:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Train MediFind demand forecasting models.")
+    parser = argparse.ArgumentParser(description="Train MediWare demand forecasting models.")
     parser.add_argument("--source", required=True, help="Path to pharmacy_dataset.zip or folder")
     parser.add_argument("--model-dir", default=str(Path(__file__).resolve().parents[1] / "models"))
     parser.add_argument("--report-dir", default=str(Path(__file__).resolve().parents[1] / "reports"))

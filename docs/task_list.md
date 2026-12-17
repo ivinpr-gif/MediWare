@@ -1,4 +1,4 @@
-# MediFind — Project Task List
+# MediWare — Project Task List
 
 - [x] **Phase 0:** Workspace & `pharmacy_dataset.zip` inspection, data quality audit, Implementation Plan, pushed to GitHub
 - [x] **Phase 1:** Project scaffold, `.env.example`, `docker-compose.yml`, SQLAlchemy 2.x models, Alembic initial migration, JWT + bcrypt + RBAC + rate limiting, frontend shell, `/docs/SRS.md`, pushed to GitHub

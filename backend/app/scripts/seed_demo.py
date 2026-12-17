@@ -109,7 +109,7 @@ def seed_standalone_demo(db: Session) -> dict:
     admin = User(
         email="admin@medifind.org",
         password_hash=hash_password("Admin123!"),
-        full_name="MediFind Admin",
+        full_name="MediWare Admin",
         role=UserRole.ADMIN,
         city="Bengaluru",
     )
@@ -242,7 +242,7 @@ def run_demo_seed(source: Optional[Path] = None) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="One-command demo seed script for MediFind.")
+    parser = argparse.ArgumentParser(description="One-command demo seed script for MediWare.")
     parser.add_argument("--source", default=None, help="Optional path to pharmacy_dataset.zip or folder")
     args = parser.parse_args()
     src = Path(args.source) if args.source else None

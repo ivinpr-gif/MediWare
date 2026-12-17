@@ -1,8 +1,8 @@
-# MediFind — Intelligent Medicine Availability & Shortage Prediction Platform
+# MediWare — Intelligent Medicine Availability & Shortage Prediction Platform
 
 > **Final-Year BCA (AI Specialization) Capstone Project**
 
-MediFind connects customers with nearby pharmacies, separates verified from stale medicine stock listings, manages pharmacy-confirmed reservation workflows, and uses machine learning for demand forecasting, stock anomaly detection, and regional shortage risk scoring.
+MediWare connects customers with nearby pharmacies, separates verified from stale medicine stock listings, manages pharmacy-confirmed reservation workflows, and uses machine learning for demand forecasting, stock anomaly detection, and regional shortage risk scoring.
 
 ---
 
@@ -21,8 +21,8 @@ MediFind connects customers with nearby pharmacies, separates verified from stal
 ---
 
 ## Safety & Product Guardrails
-- MediFind **never** recommends substitutes or claims two medicines are medically equivalent. Any mention of alternatives displays strictly: *"Please consult a doctor or pharmacist before using any alternative."*
-- MediFind **never** provides medical advice or dosage guidance.
+- MediWare **never** recommends substitutes or claims two medicines are medically equivalent. Any mention of alternatives displays strictly: *"Please consult a doctor or pharmacist before using any alternative."*
+- MediWare **never** provides medical advice or dosage guidance.
 - Demand forecasts and shortage risk scores are strictly labelled as **AI predictions / risk indicators**, never guarantees.
 
 ---

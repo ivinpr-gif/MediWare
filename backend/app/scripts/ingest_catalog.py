@@ -10,7 +10,7 @@ from app.services.catalog_cleaner import ingest_catalog
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Clean and load medicine catalogue into MediFind DB.")
+    parser = argparse.ArgumentParser(description="Clean and load medicine catalogue into MediWare DB.")
     parser.add_argument("--source", required=True, help="Path to medicine_catalog.csv or pharmacy_dataset.zip")
     parser.add_argument(
         "--report",

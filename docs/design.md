@@ -1,6 +1,6 @@
-# System Design Document (`/docs/design.md`) — MediFind
+# System Design Document (`/docs/design.md`) — MediWare
 
-**Project:** MediFind — Intelligent Medicine Availability and Shortage Prediction Platform  
+**Project:** MediWare — Intelligent Medicine Availability and Shortage Prediction Platform  
 **Architecture Style:** Layered Monorepo (React SPA + FastAPI REST API + Offline/Online ML Pipeline)
 
 ---
