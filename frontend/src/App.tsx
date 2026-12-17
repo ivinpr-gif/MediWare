@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { SafetyBanner } from "./components/SafetyBanner";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { AdminDashboardPage } from "./pages/AdminDashboardPage";
 import { CustomerReservationsPage } from "./pages/CustomerReservationsPage";
 import { HomePage } from "./pages/HomePage";
@@ -17,17 +17,30 @@ import { ShortagesPage } from "./pages/ShortagesPage";
 
 const queryClient = new QueryClient();
 
+function RootEntry() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <div className="mx-auto mt-16 max-w-md rounded-3xl border border-surface-muted bg-surface-card p-8 text-center text-sm text-espresso-muted shadow-warm">
+        Restoring your MediWare session...
+      </div>
+    );
+  }
+  return user ? <HomePage /> : <LoginPage />;
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <BrowserRouter>
-          <div className="min-h-screen bg-slate-50">
+          <div className="min-h-screen bg-surface text-espresso">
             <SafetyBanner />
             <Navbar />
-            <main id="main-content" className="pb-12">
+            <main id="main-content" className="pb-16">
               <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<RootEntry />} />
+                <Route path="/home" element={<HomePage />} />
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="/shortages" element={<ShortagesPage />} />
                 <Route path="/medicines/:medicineId" element={<MedicineDetailPage />} />

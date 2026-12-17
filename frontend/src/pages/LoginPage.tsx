@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { BrandLogo } from "../components/BrandLogo";
 import { useAuth } from "../context/AuthContext";
 
 export function LoginPage() {
@@ -25,64 +26,82 @@ export function LoginPage() {
   }
 
   return (
-    <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Sign in to MediWare</h1>
-      <p className="mt-1 text-sm text-slate-600">
-        Access verified availability, reservations, or your pharmacy dashboard.
-      </p>
-
-      {error && (
-        <div role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
-          {error}
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <div>
-          <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">
-            Email address
-          </label>
-          <input
-            id="login-email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-            placeholder="you@example.com"
-          />
+    <div className="mx-auto mt-10 max-w-md px-4">
+      <div className="rounded-3xl border border-surface-muted bg-surface-card p-8 shadow-warm">
+        <div className="mb-6 flex justify-center">
+          <BrandLogo size="md" showTagline />
         </div>
 
-        <div>
-          <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
-            Password
-          </label>
-          <input
-            id="login-password"
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
-            placeholder="••••••••"
-          />
+        <h1 className="font-display text-2xl font-bold text-espresso">Sign in to MediWare</h1>
+        <p className="mt-1.5 text-sm text-espresso-muted">
+          Access verified availability, reservations, or your pharmacy dashboard.
+        </p>
+
+        {error && (
+          <div
+            role="alert"
+            className="mt-4 rounded-xl border border-status-unavailable/20 bg-status-unavailable-bg p-3 text-sm font-medium text-status-unavailable"
+          >
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <div>
+            <label htmlFor="login-email" className="block text-sm font-medium text-espresso">
+              Email address
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="mt-1.5 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2.5 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div>
+            <label htmlFor="login-password" className="block text-sm font-medium text-espresso">
+              Password
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="mt-1.5 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2.5 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
+              placeholder="••••••••"
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="w-full rounded-full bg-primary py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
+          >
+            {submitting ? "Signing in..." : "Sign in"}
+          </button>
+        </form>
+
+        <p className="mt-6 text-center text-sm text-espresso-muted">
+          New to MediWare?{" "}
+          <Link to="/register" className="font-semibold text-primary hover:underline">
+            Create an account
+          </Link>
+        </p>
+
+        <div className="mt-4 border-t border-surface-muted pt-4 text-center">
+          <Link
+            to="/home"
+            className="text-xs font-semibold text-espresso-muted transition-colors hover:text-primary"
+          >
+            Continue without signing in (Browse medicines) &rarr;
+          </Link>
         </div>
-
-        <button
-          type="submit"
-          disabled={submitting}
-          className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
-        >
-          {submitting ? "Signing in..." : "Sign in"}
-        </button>
-      </form>
-
-      <p className="mt-6 text-center text-sm text-slate-600">
-        New to MediWare?{" "}
-        <Link to="/register" className="font-semibold text-brand-700 hover:underline">
-          Create an account
-        </Link>
-      </p>
+      </div>
     </div>
   );
 }

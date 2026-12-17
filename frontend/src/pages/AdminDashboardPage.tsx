@@ -62,7 +62,7 @@ export function AdminDashboardPage() {
 
   if (!user || user.role !== "admin") {
     return (
-      <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-amber-200 bg-amber-50 p-6 text-amber-900">
+      <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-secondary/40 bg-secondary-container p-6 text-on-secondary-container shadow-warm">
         Please sign in as an <strong>admin</strong> to access the Admin Analytics &amp; Management Console.
       </div>
     );
@@ -71,16 +71,18 @@ export function AdminDashboardPage() {
   const ov = overviewQuery.data;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Admin Intelligence &amp; Operations</h1>
-          <p className="text-sm text-slate-600">
+          <h1 className="font-display text-2xl font-bold text-espresso">
+            Admin Intelligence &amp; Operations
+          </h1>
+          <p className="mt-1 text-sm text-espresso-muted">
             Locality availability, search demand gaps, shortage risk trends, and pharmacy/user management.
           </p>
         </div>
 
-        <div className="flex rounded-xl border border-slate-200 bg-white p-1 text-xs font-semibold" role="tablist">
+        <div className="flex rounded-full border border-surface-muted bg-surface-card p-1 text-xs font-semibold shadow-sm" role="tablist">
           {(["analytics", "pharmacies", "users"] as const).map((tab) => (
             <button
               key={tab}
@@ -88,8 +90,10 @@ export function AdminDashboardPage() {
               role="tab"
               aria-selected={activeTab === tab}
               onClick={() => setActiveTab(tab)}
-              className={`rounded-lg px-3.5 py-1.5 capitalize ${
-                activeTab === tab ? "bg-brand-600 text-white" : "text-slate-600 hover:bg-slate-50"
+              className={`rounded-full px-4 py-1.5 capitalize transition-colors ${
+                activeTab === tab
+                  ? "bg-primary text-white"
+                  : "text-espresso-muted hover:text-espresso"
               }`}
             >
               {tab}
@@ -100,60 +104,70 @@ export function AdminDashboardPage() {
 
       {/* KPI Row */}
       <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs text-slate-500">Registered Pharmacies</div>
-          <div className="mt-1 text-2xl font-bold text-slate-900">{ov?.total_pharmacies ?? "-"}</div>
-          <div className="text-xs text-emerald-700">{ov?.verified_pharmacies ?? 0} verified</div>
+        <div className="rounded-2xl border border-surface-muted bg-surface-card p-5 shadow-warm">
+          <div className="text-xs font-medium text-espresso-muted">Registered Pharmacies</div>
+          <div className="mt-1 font-display text-2xl font-bold tabular-nums text-espresso">
+            {ov?.total_pharmacies ?? "-"}
+          </div>
+          <div className="text-xs font-medium tabular-nums text-status-available">
+            {ov?.verified_pharmacies ?? 0} verified
+          </div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs text-slate-500">Platform Users</div>
-          <div className="mt-1 text-2xl font-bold text-slate-900">{ov?.total_users ?? "-"}</div>
-          <div className="text-xs text-slate-500">{ov?.total_searches ?? 0} logged searches</div>
+        <div className="rounded-2xl border border-surface-muted bg-surface-card p-5 shadow-warm">
+          <div className="text-xs font-medium text-espresso-muted">Platform Users</div>
+          <div className="mt-1 font-display text-2xl font-bold tabular-nums text-espresso">
+            {ov?.total_users ?? "-"}
+          </div>
+          <div className="text-xs tabular-nums text-espresso-muted">{ov?.total_searches ?? 0} logged searches</div>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="text-xs text-slate-500">Inventory Listings</div>
-          <div className="mt-1 text-2xl font-bold text-slate-900">{ov?.total_inventory_items ?? "-"}</div>
-          <div className="text-xs text-slate-500">Across all localities</div>
+        <div className="rounded-2xl border border-surface-muted bg-surface-card p-5 shadow-warm">
+          <div className="text-xs font-medium text-espresso-muted">Inventory Listings</div>
+          <div className="mt-1 font-display text-2xl font-bold tabular-nums text-espresso">
+            {ov?.total_inventory_items ?? "-"}
+          </div>
+          <div className="text-xs text-espresso-muted">Across all localities</div>
         </div>
-        <div className="rounded-xl border border-red-200 bg-red-50/40 p-4 shadow-sm">
-          <div className="text-xs text-red-800">Pending Anomalies</div>
-          <div className="mt-1 text-2xl font-bold text-red-900">{ov?.pending_anomalies ?? "-"}</div>
-          <div className="text-xs text-red-700">Awaiting pharmacy review</div>
+        <div className="rounded-2xl border border-status-unavailable/25 bg-status-unavailable-bg p-5 shadow-warm">
+          <div className="text-xs font-medium text-status-unavailable">Pending Anomalies</div>
+          <div className="mt-1 font-display text-2xl font-bold tabular-nums text-status-unavailable">
+            {ov?.pending_anomalies ?? "-"}
+          </div>
+          <div className="text-xs text-status-unavailable/90">Awaiting pharmacy review</div>
         </div>
       </div>
 
       {activeTab === "analytics" && (
         <>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">Availability by Locality</h2>
+            <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+              <h2 className="font-display text-base font-bold text-espresso">Availability by Locality</h2>
               <div className="mt-4 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ov?.availability_by_locality ?? []}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="locality" tick={{ fontSize: 10 }} interval={0} angle={-20} textAnchor="end" height={60} />
-                    <YAxis tick={{ fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E4D3" />
+                    <XAxis dataKey="locality" tick={{ fontSize: 10, fill: "#5C4D4A" }} interval={0} angle={-20} textAnchor="end" height={60} />
+                    <YAxis tick={{ fontSize: 11, fill: "#5C4D4A" }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="stocked_items" name="In Stock" fill="#0d9488" />
-                    <Bar dataKey="out_of_stock_items" name="Out of Stock" fill="#ef4444" />
+                    <Bar dataKey="stocked_items" name="In Stock" fill="#2E7D4F" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="out_of_stock_items" name="Out of Stock" fill="#B01913" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">Commonly Unavailable Searches</h2>
+            <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+              <h2 className="font-display text-base font-bold text-espresso">Commonly Unavailable Searches</h2>
               <div className="mt-4 h-64 w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={ov?.commonly_unavailable_medicines ?? []}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="query" tick={{ fontSize: 10 }} interval={0} angle={-20} textAnchor="end" height={60} />
-                    <YAxis tick={{ fontSize: 11 }} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E4D3" />
+                    <XAxis dataKey="query" tick={{ fontSize: 10, fill: "#5C4D4A" }} interval={0} angle={-20} textAnchor="end" height={60} />
+                    <YAxis tick={{ fontSize: 11, fill: "#5C4D4A" }} />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="unavailable_searches" name="Unavailable Hits" fill="#f59e0b" />
-                    <Bar dataKey="total_searches" name="Total Searches" fill="#3b82f6" />
+                    <Bar dataKey="unavailable_searches" name="Unavailable Hits" fill="#E6B06C" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="total_searches" name="Total Searches" fill="#2A1512" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -161,23 +175,25 @@ export function AdminDashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">Top Searched Medicines</h2>
+            <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+              <h2 className="font-display text-base font-bold text-espresso">Top Searched Medicines</h2>
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-slate-200 text-slate-500">
+                  <thead className="border-b border-surface-muted text-espresso-muted">
                     <tr>
                       <th scope="col" className="py-2 pr-3">Query / Molecule</th>
                       <th scope="col" className="py-2 pr-3">Searches</th>
                       <th scope="col" className="py-2">Unavailable Share</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-surface-muted">
                     {ov?.most_searched_medicines.map((row) => (
                       <tr key={row.query}>
-                        <td className="py-2 pr-3 font-medium text-slate-900">{row.query}</td>
-                        <td className="py-2 pr-3">{row.total_searches}</td>
-                        <td className="py-2">{Math.round(row.unavailable_share * 100)}%</td>
+                        <td className="py-2.5 pr-3 font-semibold text-espresso">{row.query}</td>
+                        <td className="py-2.5 pr-3 tabular-nums text-espresso">{row.total_searches}</td>
+                        <td className="py-2.5 tabular-nums text-espresso-muted">
+                          {Math.round(row.unavailable_share * 100)}%
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -185,33 +201,33 @@ export function AdminDashboardPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-                  <TrendingUp className="h-5 w-5 text-brand-600" aria-hidden="true" />
+                <h2 className="flex items-center gap-2 font-display text-base font-bold text-espresso">
+                  <TrendingUp className="h-5 w-5 text-primary" aria-hidden="true" />
                   Shortage Risk Trends
                 </h2>
-                <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-800">
+                <span className="rounded-full bg-secondary-container px-2.5 py-0.5 text-[11px] font-semibold text-on-secondary-container">
                   Predicted Risk Indicator — Not a Guarantee
                 </span>
               </div>
-              <p className="mt-1 text-xs text-slate-500">{ov?.shortage_disclaimer}</p>
+              <p className="mt-1 text-xs text-espresso-muted">{ov?.shortage_disclaimer}</p>
               <div className="mt-3 space-y-2 text-xs">
                 {ov?.shortage_trends.slice(0, 8).map((s, idx) => (
                   <div
                     key={`${s.region}-${s.molecule}-${idx}`}
-                    className="flex items-center justify-between rounded-lg bg-slate-50 px-3 py-2"
+                    className="flex items-center justify-between rounded-xl bg-surface-alt px-3.5 py-2.5"
                   >
-                    <span>
-                      <strong>{s.molecule}</strong> • {s.region}
+                    <span className="text-espresso">
+                      <strong>{s.molecule}</strong> • <span className="text-espresso-muted">{s.region}</span>
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 font-semibold uppercase ${
+                      className={`rounded-full px-2.5 py-0.5 font-semibold uppercase tabular-nums ${
                         s.risk_level === "high"
-                          ? "bg-red-100 text-red-800"
+                          ? "bg-status-unavailable-bg text-status-unavailable"
                           : s.risk_level === "medium"
-                          ? "bg-amber-100 text-amber-800"
-                          : "bg-emerald-100 text-emerald-800"
+                          ? "bg-status-verification-bg text-status-verification"
+                          : "bg-status-available-bg text-status-available"
                       }`}
                     >
                       {s.risk_level} ({Math.round(s.risk_score * 100)}%)
@@ -223,16 +239,16 @@ export function AdminDashboardPage() {
           </div>
 
           {forecastQuery.data && forecastQuery.data.length > 0 && (
-            <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">
+            <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+              <h2 className="font-display text-base font-bold text-espresso">
                 Sample Pharmacy AI Demand Forecast ({forecastQuery.data[0].model_name})
               </h2>
-              <p className="text-xs text-indigo-700">{forecastQuery.data[0].disclaimer}</p>
+              <p className="mt-0.5 text-xs font-medium text-primary">{forecastQuery.data[0].disclaimer}</p>
               <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
                 {forecastQuery.data.slice(0, 3).map((f) => (
-                  <div key={f.medicine_id} className="rounded-lg border border-slate-100 bg-slate-50 p-3 text-xs">
-                    <div className="font-semibold text-slate-900">{f.brand_name}</div>
-                    <div className="mt-1 text-slate-600">
+                  <div key={f.medicine_id} className="rounded-xl border border-surface-muted bg-surface-alt p-3.5 text-xs">
+                    <div className="font-semibold text-espresso">{f.brand_name}</div>
+                    <div className="mt-1 tabular-nums text-espresso-muted">
                       Next 2 weeks (AI prediction):{" "}
                       {f.predictions.map((p) => `${p.week_start}: ${p.units}`).join(" | ")}
                     </div>
@@ -245,14 +261,14 @@ export function AdminDashboardPage() {
       )}
 
       {activeTab === "pharmacies" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Building2 className="h-5 w-5 text-brand-600" aria-hidden="true" />
+        <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold text-espresso">
+            <Building2 className="h-5 w-5 text-primary" aria-hidden="true" />
             Registered Pharmacies ({pharmaciesQuery.data?.length ?? 0})
           </h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-500">
+              <thead className="border-b border-surface-muted text-espresso-muted">
                 <tr>
                   <th scope="col" className="py-2 pr-3">Pharmacy</th>
                   <th scope="col" className="py-2 pr-3">Owner</th>
@@ -262,32 +278,32 @@ export function AdminDashboardPage() {
                   <th scope="col" className="py-2 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-surface-muted">
                 {pharmaciesQuery.data?.map((p) => (
                   <tr key={p.id}>
-                    <td className="py-2.5 pr-3 font-medium text-slate-900">{p.name}</td>
-                    <td className="py-2.5 pr-3 text-slate-600">{p.owner_email}</td>
-                    <td className="py-2.5 pr-3">
+                    <td className="py-3 pr-3 font-semibold text-espresso">{p.name}</td>
+                    <td className="py-3 pr-3 text-espresso-muted">{p.owner_email}</td>
+                    <td className="py-3 pr-3 text-espresso">
                       {p.locality}, {p.city}
                     </td>
-                    <td className="py-2.5 pr-3">{p.inventory_count}</td>
-                    <td className="py-2.5 pr-3">
+                    <td className="py-3 pr-3 tabular-nums text-espresso">{p.inventory_count}</td>
+                    <td className="py-3 pr-3">
                       {p.is_verified ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-status-available-bg px-2.5 py-0.5 font-semibold text-status-available">
                           <ShieldCheck className="h-3 w-3" aria-hidden="true" />
                           Verified
                         </span>
                       ) : (
-                        <span className="rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-700">
+                        <span className="rounded-full bg-status-verification-bg px-2.5 py-0.5 font-semibold text-status-verification">
                           Unverified
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 text-right">
+                    <td className="py-3 text-right">
                       <button
                         type="button"
                         onClick={() => verifyMutation.mutate({ id: p.id, nextVal: !p.is_verified })}
-                        className="rounded-lg border border-slate-300 px-3 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+                        className="rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1 font-semibold text-espresso transition-colors hover:bg-secondary-container"
                       >
                         {p.is_verified ? "Unverify" : "Verify"}
                       </button>
@@ -301,14 +317,14 @@ export function AdminDashboardPage() {
       )}
 
       {activeTab === "users" && (
-        <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-            <Users className="h-5 w-5 text-brand-600" aria-hidden="true" />
+        <section className="rounded-2xl border border-surface-muted bg-surface-card p-6 shadow-warm">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold text-espresso">
+            <Users className="h-5 w-5 text-primary" aria-hidden="true" />
             Platform Users ({usersQuery.data?.length ?? 0})
           </h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-500">
+              <thead className="border-b border-surface-muted text-espresso-muted">
                 <tr>
                   <th scope="col" className="py-2 pr-3">Name</th>
                   <th scope="col" className="py-2 pr-3">Email</th>
@@ -318,28 +334,30 @@ export function AdminDashboardPage() {
                   <th scope="col" className="py-2 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-surface-muted">
                 {usersQuery.data?.map((u) => (
                   <tr key={u.id}>
-                    <td className="py-2.5 pr-3 font-medium text-slate-900">{u.full_name}</td>
-                    <td className="py-2.5 pr-3 text-slate-600">{u.email}</td>
-                    <td className="py-2.5 pr-3 uppercase text-slate-600">{u.role}</td>
-                    <td className="py-2.5 pr-3">{u.city || "-"}</td>
-                    <td className="py-2.5 pr-3">
+                    <td className="py-3 pr-3 font-semibold text-espresso">{u.full_name}</td>
+                    <td className="py-3 pr-3 text-espresso-muted">{u.email}</td>
+                    <td className="py-3 pr-3 uppercase text-espresso-muted">{u.role}</td>
+                    <td className="py-3 pr-3 text-espresso">{u.city || "-"}</td>
+                    <td className="py-3 pr-3">
                       <span
-                        className={`rounded-full px-2 py-0.5 font-semibold ${
-                          u.is_active ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-700"
+                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
+                          u.is_active
+                            ? "bg-status-available-bg text-status-available"
+                            : "bg-status-unavailable-bg text-status-unavailable"
                         }`}
                       >
                         {u.is_active ? "Active" : "Inactive"}
                       </span>
                     </td>
-                    <td className="py-2.5 text-right">
+                    <td className="py-3 text-right">
                       {u.id !== user.id && (
                         <button
                           type="button"
                           onClick={() => toggleUserMutation.mutate({ id: u.id, nextVal: !u.is_active })}
-                          className="rounded-lg border border-slate-300 px-3 py-1 font-semibold text-slate-700 hover:bg-slate-50"
+                          className="rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1 font-semibold text-espresso transition-colors hover:bg-secondary-container"
                         >
                           {u.is_active ? "Deactivate" : "Activate"}
                         </button>

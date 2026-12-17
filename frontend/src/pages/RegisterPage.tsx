@@ -54,14 +54,17 @@ export function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <h1 className="text-2xl font-bold text-slate-900">Create your MediWare account</h1>
-      <p className="mt-1 text-sm text-slate-600">
+    <div className="mx-auto mt-8 max-w-lg rounded-3xl border border-surface-muted bg-surface-card p-8 shadow-warm">
+      <h1 className="font-display text-2xl font-bold text-espresso">Create your MediWare account</h1>
+      <p className="mt-1.5 text-sm text-espresso-muted">
         Choose Customer to search &amp; reserve medicines, or Pharmacy Owner to manage stock.
       </p>
 
       {error && (
-        <div role="alert" className="mt-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <div
+          role="alert"
+          className="mt-4 rounded-xl border border-status-unavailable/20 bg-status-unavailable-bg p-3 text-sm font-medium text-status-unavailable"
+        >
           {error}
         </div>
       )}
@@ -71,10 +74,10 @@ export function RegisterPage() {
           <button
             type="button"
             onClick={() => setRole("customer")}
-            className={`rounded-lg border px-3 py-2 text-sm font-medium ${
+            className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors ${
               role === "customer"
-                ? "border-brand-600 bg-brand-50 text-brand-700"
-                : "border-slate-200 text-slate-600"
+                ? "border-primary bg-primary-container text-primary"
+                : "border-surface-muted bg-surface-alt text-espresso-muted hover:text-espresso"
             }`}
           >
             Customer
@@ -82,10 +85,10 @@ export function RegisterPage() {
           <button
             type="button"
             onClick={() => setRole("pharmacy_owner")}
-            className={`rounded-lg border px-3 py-2 text-sm font-medium ${
+            className={`rounded-full border px-3 py-2 text-sm font-semibold transition-colors ${
               role === "pharmacy_owner"
-                ? "border-brand-600 bg-brand-50 text-brand-700"
-                : "border-slate-200 text-slate-600"
+                ? "border-primary bg-primary-container text-primary"
+                : "border-surface-muted bg-surface-alt text-espresso-muted hover:text-espresso"
             }`}
           >
             Pharmacy Owner
@@ -93,7 +96,7 @@ export function RegisterPage() {
         </div>
 
         <div>
-          <label htmlFor="reg-name" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="reg-name" className="block text-sm font-medium text-espresso">
             Full name
           </label>
           <input
@@ -102,14 +105,14 @@ export function RegisterPage() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             placeholder="Asha Rao"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="reg-email" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="reg-email" className="block text-sm font-medium text-espresso">
               Email
             </label>
             <input
@@ -118,11 +121,11 @@ export function RegisterPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
           </div>
           <div>
-            <label htmlFor="reg-password" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="reg-password" className="block text-sm font-medium text-espresso">
               Password (8+ chars)
             </label>
             <input
@@ -132,14 +135,14 @@ export function RegisterPage() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="reg-city" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="reg-city" className="block text-sm font-medium text-espresso">
               City
             </label>
             <input
@@ -148,11 +151,11 @@ export function RegisterPage() {
               required
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
             />
           </div>
           <div>
-            <label htmlFor="reg-locality" className="block text-sm font-medium text-slate-700">
+            <label htmlFor="reg-locality" className="block text-sm font-medium text-espresso">
               Locality
             </label>
             <input
@@ -161,17 +164,17 @@ export function RegisterPage() {
               required={role === "pharmacy_owner"}
               value={locality}
               onChange={(e) => setLocality(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3.5 py-2 text-sm text-espresso focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/15"
               placeholder="Indiranagar"
             />
           </div>
         </div>
 
         {role === "pharmacy_owner" && (
-          <div className="space-y-3 rounded-xl border border-brand-100 bg-brand-50/50 p-4">
-            <h2 className="text-sm font-semibold text-brand-900">Pharmacy Profile</h2>
+          <div className="space-y-3 rounded-2xl border border-surface-muted bg-secondary-container/60 p-4">
+            <h2 className="font-display text-sm font-bold text-espresso">Pharmacy Profile</h2>
             <div>
-              <label htmlFor="pharm-name" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="pharm-name" className="block text-xs font-medium text-espresso">
                 Pharmacy Name
               </label>
               <input
@@ -180,13 +183,13 @@ export function RegisterPage() {
                 required
                 value={pharmacyName}
                 onChange={(e) => setPharmacyName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-3 py-2 text-sm text-espresso focus:border-primary focus:outline-none"
                 placeholder="Metro Chemists - Indiranagar"
               />
             </div>
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label htmlFor="pharm-lat" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="pharm-lat" className="block text-xs font-medium text-espresso">
                   Latitude
                 </label>
                 <input
@@ -196,11 +199,11 @@ export function RegisterPage() {
                   required
                   value={latitude}
                   onChange={(e) => setLatitude(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-2.5 py-1.5 text-sm tabular-nums text-espresso"
                 />
               </div>
               <div>
-                <label htmlFor="pharm-lng" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="pharm-lng" className="block text-xs font-medium text-espresso">
                   Longitude
                 </label>
                 <input
@@ -210,18 +213,18 @@ export function RegisterPage() {
                   required
                   value={longitude}
                   onChange={(e) => setLongitude(e.target.value)}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-2.5 py-1.5 text-sm tabular-nums text-espresso"
                 />
               </div>
               <div>
-                <label htmlFor="pharm-tier" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="pharm-tier" className="block text-xs font-medium text-espresso">
                   Size Tier
                 </label>
                 <select
                   id="pharm-tier"
                   value={sizeTier}
                   onChange={(e) => setSizeTier(e.target.value as "small" | "medium" | "large")}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm"
+                  className="mt-1 w-full rounded-xl border border-outline-warm bg-surface-card px-2 py-1.5 text-sm text-espresso"
                 >
                   <option value="small">Small</option>
                   <option value="medium">Medium</option>
@@ -235,15 +238,15 @@ export function RegisterPage() {
         <button
           type="submit"
           disabled={submitting}
-          className="w-full rounded-lg bg-brand-600 py-2.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+          className="w-full rounded-full bg-primary py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
         >
           {submitting ? "Creating account..." : "Register"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-center text-sm text-espresso-muted">
         Already registered?{" "}
-        <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+        <Link to="/login" className="font-semibold text-primary hover:underline">
           Sign in
         </Link>
       </p>

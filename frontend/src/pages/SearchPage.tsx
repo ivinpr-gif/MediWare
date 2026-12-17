@@ -76,18 +76,20 @@ export function SearchPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Find Medicines Near You</h1>
-        <p className="mt-1 text-sm text-slate-600">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="rounded-3xl border border-surface-muted bg-surface-card p-6 shadow-warm sm:p-8">
+        <h1 className="font-display text-2xl font-bold text-espresso sm:text-3xl">
+          Find Medicines Near You
+        </h1>
+        <p className="mt-1.5 text-sm text-espresso-muted">
           Search by brand name, generic molecule, or strength with typo tolerance and semantic matching.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-3.5">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
               <Search
-                className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute left-4 top-3 h-4 w-4 text-primary"
                 aria-hidden="true"
               />
               <input
@@ -96,23 +98,23 @@ export function SearchPage() {
                 value={inputQuery}
                 onChange={(e) => setInputQuery(e.target.value)}
                 placeholder="Try e.g. Paracetmol, Dolo 650, Metformin 500..."
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-9 pr-4 text-sm focus:border-brand-500 focus:outline-none"
+                className="w-full rounded-full border border-outline-warm bg-surface-alt py-2.5 pl-10 pr-4 text-sm text-espresso placeholder:text-espresso-muted/70 focus:border-primary focus:bg-surface-card focus:outline-none focus:ring-2 focus:ring-primary/15"
               />
             </div>
             <button
               type="submit"
-              className="rounded-xl bg-brand-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-700"
+              className="rounded-full bg-primary px-7 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
             >
               Search
             </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <select
               aria-label="City filter"
               value={city}
               onChange={(e) => handleCityChange(e.target.value)}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-700"
+              className="rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1.5 font-medium text-espresso focus:border-primary focus:outline-none"
             >
               <option value="">All Cities</option>
               <option value="Bengaluru">Bengaluru</option>
@@ -123,9 +125,9 @@ export function SearchPage() {
             <button
               type="button"
               onClick={useBrowserLocation}
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1.5 font-medium text-espresso transition-colors hover:bg-secondary-container"
             >
-              <Compass className="h-3.5 w-3.5 text-brand-600" aria-hidden="true" />
+              <Compass className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
               Use my GPS
             </button>
 
@@ -134,7 +136,7 @@ export function SearchPage() {
               value={radiusKm}
               onChange={(e) => setRadiusKm(e.target.value)}
               disabled={!coords}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-700 disabled:opacity-50"
+              className="rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1.5 font-medium text-espresso disabled:opacity-50"
             >
               <option value="">Any Distance</option>
               <option value="3">Within 3 km</option>
@@ -147,7 +149,7 @@ export function SearchPage() {
               aria-label="Sort results by"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as "relevance" | "distance" | "price")}
-              className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-700"
+              className="rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1.5 font-medium text-espresso"
             >
               <option value="relevance">Sort: Relevance</option>
               <option value="distance">Sort: Nearest Distance</option>
@@ -157,13 +159,13 @@ export function SearchPage() {
         </form>
 
         {searchQuery.data?.did_you_mean && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-brand-200 bg-brand-50 px-3.5 py-2 text-sm text-brand-900">
-            <Sparkles className="h-4 w-4 text-brand-600" aria-hidden="true" />
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-secondary/40 bg-secondary-container px-4 py-2.5 text-sm text-on-secondary-container">
+            <Sparkles className="h-4 w-4 text-primary" aria-hidden="true" />
             <span>Did you mean:</span>
             <button
               type="button"
               onClick={() => runSearch(searchQuery.data!.did_you_mean!)}
-              className="font-semibold text-brand-700 underline hover:text-brand-900"
+              className="font-semibold text-primary underline hover:text-primary-dark"
             >
               {searchQuery.data.did_you_mean}
             </button>
@@ -172,15 +174,15 @@ export function SearchPage() {
       </div>
 
       {searchQuery.isLoading && (
-        <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-surface-muted bg-surface-card p-8 text-center text-sm text-espresso-muted shadow-warm">
           Running normalization, fuzzy matching, and semantic ranking...
         </div>
       )}
 
       {searchQuery.data && (
         <div className="space-y-4">
-          <div className="flex items-center justify-between text-xs text-slate-600">
-            <span>
+          <div className="flex items-center justify-between text-xs font-medium text-espresso-muted">
+            <span className="tabular-nums">
               Showing {searchQuery.data.results.length} of {searchQuery.data.total_candidates} matched
               catalogue entries
             </span>
@@ -199,51 +201,53 @@ export function SearchPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+                  className="flex flex-col justify-between rounded-2xl border border-surface-muted bg-surface-card p-5 shadow-warm transition-colors hover:border-primary/30"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h2 className="text-base font-semibold text-slate-900">{item.brand_name}</h2>
-                        <p className="text-xs text-slate-600">
+                        <h2 className="font-display text-base font-bold text-espresso">
+                          {item.brand_name}
+                        </h2>
+                        <p className="mt-0.5 text-xs text-espresso-muted">
                           {item.generic_name || "Generic N/A"} {item.strength || ""} •{" "}
                           {item.dosage_form || "item"} • {item.manufacturer}
                         </p>
                       </div>
-                      <span className="shrink-0 rounded-full bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700">
+                      <span className="shrink-0 rounded-full bg-primary-container px-2.5 py-0.5 text-xs font-semibold tabular-nums text-primary">
                         {Math.round(item.confidence_score * 100)}% ({item.match_stage})
                       </span>
                     </div>
 
                     <div className="mt-3 flex flex-wrap gap-2 text-xs">
                       {item.category && (
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-700">
+                        <span className="rounded-full bg-surface-alt px-2.5 py-0.5 text-espresso-muted">
                           {item.category}
                         </span>
                       )}
                       {item.available_pharmacies_count > 0 ? (
-                        <span className="rounded bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
+                        <span className="rounded-full bg-status-available-bg px-2.5 py-0.5 font-semibold tabular-nums text-status-available">
                           {item.available_pharmacies_count} pharmacies in stock
                           {item.min_price_inr ? ` • from ₹${item.min_price_inr.toFixed(2)}` : ""}
                         </span>
                       ) : (
-                        <span className="rounded bg-slate-100 px-2 py-0.5 text-slate-500">
+                        <span className="rounded-full bg-surface-alt px-2.5 py-0.5 text-espresso-muted">
                           No live pharmacy stock in filter
                         </span>
                       )}
                       {item.nearest_distance_km !== null && item.nearest_distance_km !== undefined && (
-                        <span className="inline-flex items-center gap-1 rounded bg-blue-50 px-2 py-0.5 text-blue-700">
-                          <MapPin className="h-3 w-3" aria-hidden="true" />
+                        <span className="inline-flex items-center gap-1 rounded-full bg-secondary-container px-2.5 py-0.5 font-medium tabular-nums text-on-secondary-container">
+                          <MapPin className="h-3 w-3 text-primary" aria-hidden="true" />
                           {item.nearest_distance_km} km away
                         </span>
                       )}
                     </div>
                   </div>
 
-                  <div className="mt-4 border-t border-slate-100 pt-3">
+                  <div className="mt-4 border-t border-surface-muted pt-3">
                     <Link
                       to={`/medicines/${item.id}${qs.toString() ? `?${qs.toString()}` : ""}`}
-                      className="inline-flex w-full items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-700"
+                      className="inline-flex w-full items-center justify-center rounded-full bg-primary px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-primary-dark"
                     >
                       Check Pharmacy Availability &amp; Map
                     </Link>
@@ -254,7 +258,7 @@ export function SearchPage() {
           </div>
 
           {searchQuery.data.results.length === 0 && (
-            <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
+            <div className="rounded-2xl border border-surface-muted bg-surface-card p-8 text-center text-sm text-espresso-muted shadow-warm">
               No matching medicines found for &ldquo;{searchQuery.data.query}&rdquo;.{" "}
               {searchQuery.data.safety_notice}
             </div>

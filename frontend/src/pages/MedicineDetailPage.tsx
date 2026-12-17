@@ -28,36 +28,36 @@ function AvailabilityListSection({
   const [quantities, setQuantities] = useState<Record<number, number>>({});
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-surface-muted bg-surface-card p-5 shadow-warm sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
+          <h2 className="flex items-center gap-2 font-display text-base font-bold text-espresso">
             {icon}
             {title} ({items.length})
           </h2>
-          <p className="text-xs text-slate-500">{subtitle}</p>
+          <p className="mt-0.5 text-xs text-espresso-muted">{subtitle}</p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <p className="mt-3 text-xs text-slate-500">No pharmacies in this category.</p>
+        <p className="mt-3 text-xs text-espresso-muted">No pharmacies in this category.</p>
       ) : (
-        <div className="mt-4 divide-y divide-slate-100">
+        <div className="mt-4 divide-y divide-surface-muted">
           {items.map((row) => {
             const qty = quantities[row.pharmacy_id] ?? 1;
             return (
               <div
                 key={row.inventory_item_id}
-                className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 py-3.5 text-sm"
               >
                 <div>
-                  <div className="font-semibold text-slate-900">{row.pharmacy_name}</div>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                  <div className="font-semibold text-espresso">{row.pharmacy_name}</div>
+                  <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-espresso-muted">
                     <span>
                       {row.locality}, {row.city}
                     </span>
                     {row.distance_km !== null && row.distance_km !== undefined && (
-                      <span className="inline-flex items-center gap-0.5 text-blue-700">
+                      <span className="inline-flex items-center gap-0.5 font-medium tabular-nums text-primary">
                         <MapPin className="h-3 w-3" aria-hidden="true" />
                         {row.distance_km} km
                       </span>
@@ -67,11 +67,11 @@ function AvailabilityListSection({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <div className="text-right">
-                    <div className="font-semibold text-slate-900">₹{row.selling_price_inr.toFixed(2)}</div>
-                    <div className="text-xs text-slate-500">Stock: {row.quantity}</div>
+                  <div className="text-right tabular-nums">
+                    <div className="font-semibold text-espresso">₹{row.selling_price_inr.toFixed(2)}</div>
+                    <div className="text-xs text-espresso-muted">Stock: {row.quantity}</div>
                   </div>
-                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${badgeClass}`}>
+                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}>
                     {row.verification_status}
                   </span>
 
@@ -89,13 +89,13 @@ function AvailabilityListSection({
                             [row.pharmacy_id]: Math.max(1, Number(e.target.value) || 1),
                           }))
                         }
-                        className="w-14 rounded-lg border border-slate-300 px-2 py-1 text-xs"
+                        className="w-14 rounded-xl border border-outline-warm bg-surface-alt px-2 py-1 text-xs tabular-nums text-espresso"
                       />
                       <button
                         type="button"
                         disabled={requestPending}
                         onClick={() => onRequest(row.pharmacy_id, qty)}
-                        className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-brand-700 disabled:opacity-60"
+                        className="rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-primary-dark disabled:opacity-60"
                       >
                         Request Hold
                       </button>
@@ -162,7 +162,7 @@ export function MedicineDetailPage() {
 
   if (availQuery.isLoading) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-slate-500">
+      <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-espresso-muted">
         Loading pharmacy availability...
       </div>
     );
@@ -170,7 +170,7 @@ export function MedicineDetailPage() {
 
   if (availQuery.isError || !availQuery.data) {
     return (
-      <div className="mx-auto max-w-6xl px-4 py-10 text-sm text-red-600">
+      <div className="mx-auto max-w-6xl px-4 py-10 text-sm font-medium text-status-unavailable">
         Could not load availability for this medicine.
       </div>
     );
@@ -182,24 +182,24 @@ export function MedicineDetailPage() {
   const isCustomer = user?.role === "customer" && Boolean(token);
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8">
-      <div className="flex flex-wrap items-start justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
+      <div className="flex flex-wrap items-start justify-between gap-4 rounded-3xl border border-surface-muted bg-surface-card p-6 shadow-warm sm:p-8">
         <div>
-          <Link to="/search" className="text-xs font-semibold text-brand-700 hover:underline">
+          <Link to="/search" className="text-xs font-semibold text-primary hover:underline">
             &larr; Back to search
           </Link>
-          <h1 className="mt-2 text-2xl font-bold text-slate-900">{medicine.brand_name}</h1>
-          <p className="mt-1 text-sm text-slate-600">
-            Generic: <strong>{medicine.generic_name || "N/A"}</strong> {medicine.strength || ""} •{" "}
-            {medicine.dosage_form || "item"} • {medicine.manufacturer}
+          <h1 className="mt-2 font-display text-2xl font-bold text-espresso">{medicine.brand_name}</h1>
+          <p className="mt-1 text-sm text-espresso-muted">
+            Generic: <strong className="text-espresso">{medicine.generic_name || "N/A"}</strong>{" "}
+            {medicine.strength || ""} • {medicine.dosage_form || "item"} • {medicine.manufacturer}
           </p>
-          <p className="mt-2 text-xs text-slate-500">{safety_notice}</p>
-          <p className="mt-1 text-xs font-medium text-amber-800">
+          <p className="mt-2 text-xs text-espresso-muted">{safety_notice}</p>
+          <p className="mt-2 inline-block rounded-xl bg-secondary-container px-3 py-1.5 text-xs font-semibold text-on-secondary-container">
             Note: Submitting a reservation request does NOT confirm stock until the pharmacy accepts it.
           </p>
           {!isCustomer && (
-            <p className="mt-2 text-xs text-slate-600">
-              <Link to="/login" className="font-semibold text-brand-700 underline">
+            <p className="mt-2 text-xs text-espresso-muted">
+              <Link to="/login" className="font-semibold text-primary underline">
                 Sign in as a Customer
               </Link>{" "}
               to request a hold at a pharmacy.
@@ -208,14 +208,14 @@ export function MedicineDetailPage() {
         </div>
 
         <div>
-          <label htmlFor="avail-sort" className="block text-xs font-medium text-slate-600">
+          <label htmlFor="avail-sort" className="block text-xs font-medium text-espresso-muted">
             Sort pharmacies by
           </label>
           <select
             id="avail-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as "distance" | "price")}
-            className="mt-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm"
+            className="mt-1 rounded-full border border-surface-muted bg-surface-alt px-3.5 py-1.5 text-sm font-medium text-espresso"
           >
             <option value="distance">Nearest Distance</option>
             <option value="price">Lowest Price</option>
@@ -224,7 +224,10 @@ export function MedicineDetailPage() {
       </div>
 
       {resFeedback && (
-        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-status-available/25 bg-status-available-bg p-4 text-sm font-medium text-status-available"
+        >
           <span>{resFeedback}</span>
           <Link to="/reservations" className="font-semibold underline">
             View My Reservations &rarr;
@@ -233,7 +236,10 @@ export function MedicineDetailPage() {
       )}
 
       {resError && (
-        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div
+          role="alert"
+          className="rounded-2xl border border-status-unavailable/25 bg-status-unavailable-bg p-4 text-sm font-medium text-status-unavailable"
+        >
           {resError}
         </div>
       )}
@@ -249,8 +255,8 @@ export function MedicineDetailPage() {
         title="Confirmed Available"
         subtitle={`Stock updated within the last ${staleness_threshold_hours} hours`}
         items={confirmed_available}
-        badgeClass="border-emerald-200 bg-emerald-50 text-emerald-700"
-        icon={<CheckCircle2 className="h-5 w-5 text-emerald-600" aria-hidden="true" />}
+        badgeClass="border-status-available/25 bg-status-available-bg text-status-available"
+        icon={<CheckCircle2 className="h-5 w-5 text-status-available" aria-hidden="true" />}
         canRequest={isCustomer}
         onRequest={(pharmacyId, qty) => reserveMutation.mutate({ pharmacyId, qty })}
         requestPending={reserveMutation.isPending}
@@ -260,8 +266,8 @@ export function MedicineDetailPage() {
         title="Stale / Unverified"
         subtitle={`Older than ${staleness_threshold_hours} hours — please confirm with the pharmacy before visiting`}
         items={stale_unverified}
-        badgeClass="border-amber-200 bg-amber-50 text-amber-700"
-        icon={<Clock className="h-5 w-5 text-amber-600" aria-hidden="true" />}
+        badgeClass="border-secondary/40 bg-status-verification-bg text-status-verification"
+        icon={<Clock className="h-5 w-5 text-status-verification" aria-hidden="true" />}
         canRequest={isCustomer}
         onRequest={(pharmacyId, qty) => reserveMutation.mutate({ pharmacyId, qty })}
         requestPending={reserveMutation.isPending}
@@ -271,15 +277,15 @@ export function MedicineDetailPage() {
         title="Out of Stock"
         subtitle="Currently reported at zero quantity"
         items={out_of_stock}
-        badgeClass="border-red-200 bg-red-50 text-red-700"
-        icon={<XCircle className="h-5 w-5 text-red-600" aria-hidden="true" />}
+        badgeClass="border-status-unavailable/25 bg-status-unavailable-bg text-status-unavailable"
+        icon={<XCircle className="h-5 w-5 text-status-unavailable" aria-hidden="true" />}
         canRequest={false}
         requestPending={false}
       />
 
       {confirmed_available.length === 0 && stale_unverified.length === 0 && (
-        <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <AlertTriangle className="h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+        <div className="flex items-center gap-2 rounded-2xl border border-secondary/40 bg-status-verification-bg p-4 text-sm font-medium text-status-verification">
+          <AlertTriangle className="h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
           <span>No nearby stock found. {safety_notice}</span>
         </div>
       )}

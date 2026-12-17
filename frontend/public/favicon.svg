@@ -1,0 +1,25 @@
+<svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pin" x1="25" y1="14" x2="88" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#CC241C"/>
+      <stop offset="55%" stop-color="#B01913"/>
+      <stop offset="100%" stop-color="#7A0E0A"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="16" y1="88" x2="102" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8E120E"/>
+      <stop offset="45%" stop-color="#E6B06C"/>
+      <stop offset="100%" stop-color="#B01913"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 14C39.013 14 22 30.82 22 51.56C22 73.1 45.4 95.8 56.6 105.6C58.55 107.3 61.45 107.3 63.4 105.6C74.6 95.8 98 73.1 98 51.56C98 30.82 80.987 14 60 14Z" fill="url(#pin)"/>
+  <path d="M52 33C52 31.343 53.343 30 55 30H65C66.657 30 68 31.343 68 33V43H78C79.657 43 81 44.343 81 46V56C81 57.657 79.657 59 78 59H68V69C68 70.657 66.657 72 65 72H55C53.343 72 52 70.657 52 69V59H42C40.343 59 39 57.657 39 56V46C39 44.343 40.343 43 42 43H52V33Z" fill="#FFFFFF"/>
+  <g transform="translate(60 51) rotate(-42)">
+    <rect x="-11" y="-5" width="22" height="10" rx="5" fill="#B01913"/>
+    <path d="M0 -5H6C8.761 -5 11 -2.761 11 0C11 2.761 8.761 5 6 5H0V-5Z" fill="#E6B06C"/>
+    <line x1="0" y1="-5" x2="0" y2="5" stroke="#FFFFFF" stroke-width="1.4"/>
+  </g>
+  <path d="M17 81C21 97 52 96 79 73C99 56 108 38 97 29C102 36 93 52 73 68C48 88 22 90 17 81Z" fill="url(#swoosh)"/>
+  <circle cx="88" cy="92" r="13.5" fill="#EBEBDA"/>
+  <circle cx="88" cy="92" r="11" fill="#2E7D4F"/>
+  <path d="M83.2 92.2L86.4 95.4L93 88.8" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

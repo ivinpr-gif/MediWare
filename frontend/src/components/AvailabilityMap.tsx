@@ -9,9 +9,9 @@ interface AvailabilityMapProps {
 }
 
 function markerColor(item: AvailabilityListing): string {
-  if (item.quantity <= 0) return "#dc2626";
-  if (item.verification_status === "verified") return "#059669";
-  return "#d97706";
+  if (item.quantity <= 0) return "#5C0F0B";
+  if (item.verification_status === "verified") return "#2E7D4F";
+  return "#E6B06C";
 }
 
 export function AvailabilityMap({
@@ -24,7 +24,7 @@ export function AvailabilityMap({
   const centerLng = customerLng ?? listings[0]?.longitude ?? 77.5946;
 
   return (
-    <div className="h-80 w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+    <div className="h-80 w-full overflow-hidden rounded-3xl border border-surface-muted bg-surface-alt shadow-warm">
       <MapContainer
         center={[centerLat, centerLng]}
         zoom={12}
@@ -41,7 +41,7 @@ export function AvailabilityMap({
             <CircleMarker
               center={[customerLat, customerLng]}
               radius={8}
-              pathOptions={{ color: "#1d4ed8", fillColor: "#2563eb", fillOpacity: 0.9 }}
+              pathOptions={{ color: "#8E120E", fillColor: "#B01913", fillOpacity: 0.9 }}
             >
               <Popup>Your selected location</Popup>
             </CircleMarker>
@@ -49,7 +49,7 @@ export function AvailabilityMap({
               <Circle
                 center={[customerLat, customerLng]}
                 radius={radiusKm * 1000}
-                pathOptions={{ color: "#2563eb", weight: 1, fillOpacity: 0.06 }}
+                pathOptions={{ color: "#B01913", weight: 1.5, fillOpacity: 0.06 }}
               />
             )}
           </>
@@ -62,13 +62,13 @@ export function AvailabilityMap({
               key={item.inventory_item_id}
               center={[item.latitude, item.longitude]}
               radius={9}
-              pathOptions={{ color, fillColor: color, fillOpacity: 0.8 }}
+              pathOptions={{ color, fillColor: color, fillOpacity: 0.85 }}
             >
               <Popup>
-                <div className="text-xs">
+                <div className="text-xs text-espresso">
                   <div className="font-semibold">{item.pharmacy_name}</div>
                   <div>{item.locality}</div>
-                  <div>
+                  <div className="tabular-nums">
                     Stock: {item.quantity} • ₹{item.selling_price_inr.toFixed(2)}
                   </div>
                   <div className="uppercase">{item.verification_status}</div>
